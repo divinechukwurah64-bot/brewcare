@@ -1,0 +1,3 @@
+'use client';
+import {useState} from 'react';
+export default function Contact(){const [note,setNote]=useState('');const submit=(e)=>{e.preventDefault();setNote('Sending is not connected yet. Your message was not sent.')};return(<section className="page"><h2>How can we help?</h2><form onSubmit={submit}><input required placeholder="Name" aria-label="Name"/><input required type="email" placeholder="Email" aria-label="Email"/><input placeholder="Machine brand and model (optional)" aria-label="Machine brand and model"/><textarea required rows="5" placeholder="Message" aria-label="Message"/><button className="btn fill">Send message</button><p role="status">{note}</p></form></section>)}
