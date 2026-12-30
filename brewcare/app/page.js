@@ -4,9 +4,9 @@ import {Hero,Products,Reveal} from './ui';
 import {PHOTOS,MACHINES} from '../lib/data';
 
 const WHY=[['Better taste','Old coffee oils can turn bitter and spoil a fresh shot.'],['Steady performance','Limescale can restrict water flow and affect temperature.'],['Longer care','Regular upkeep helps avoid build-up that strains parts.']];
-const ROUTINE=[['After every use','Purge and wipe the steam wand. Empty the drip tray.'],['Every week','Wash the removable parts and brush around the group or brew unit.'],['When your machine asks, or as the manual says','Run the cleaning or descaling programme.'],['On the filter schedule','Replace the water filter if your machine uses one.']];
+const ROUTINE=[['After steaming milk','Wipe the steam wand and give a short burst of steam.'],['When your machine asks','Run the cleaning or descaling programme it prompts for.'],['On the schedule in your manual','Not every machine reminds you to descale, and filters need replacing.'],['For your exact model','Use the machine finder to see the routines we have checked.']];
 const STEPS=[['Choose your machine','Pick your brand and model.'],['Check compatibility','We only list a match once it is verified.'],['Order your care','Ordering opens when supply and delivery are confirmed.']];
-const FAQ=[['Is descaling the same as cleaning?','No. Descaling removes mineral deposits. Cleaning removes coffee oils and residue.'],['How often should I descale?','It depends on your water and your machine. Hard water means more often. Follow your manual.'],['Can I use vinegar?','Many manufacturers advise against it. Check your manual and use what it recommends.'],['Can I order yet?','Not yet. We are confirming suppliers, compatibility and delivery first.']];
+const FAQ=[['Is descaling the same as cleaning?','No. Descaling removes mineral deposits. Cleaning removes coffee oils and grounds.'],['How often should I descale?','It depends on your machine and water. For the Barista Express BES875, Sage gives 90 days at hardness level 4 and 60 days at level 6.'],['Which descaler should I use?','The one your manufacturer names. Check your manual before using anything else.'],['Can I order yet?','Not yet. We are confirming suppliers, compatibility and delivery first.']];
 
 function Head({tag,title}){return <Reveal><p className="tag">{tag}</p><h2>{title}</h2></Reveal>}
 

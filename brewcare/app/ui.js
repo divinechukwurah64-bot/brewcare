@@ -52,7 +52,6 @@ export function Shell({children}){
     <footer>
       <div><b>BrewCare</b><p>Keep your coffee tasting its best.</p></div>
       <div><Link href="/about">About BrewCare</Link><Link href="/contact">Contact</Link>{['shipping','returns','privacy','terms'].map((p)=>(<Link key={p} href={`/policies/${p}`}>{p[0].toUpperCase()+p.slice(1)}</Link>))}</div>
-      <Reveal><b>Newsletter</b><p>Sign-up opens at launch.</p><p>Instagram and TikTok coming soon.</p></Reveal>
     </footer>
     <AnimatePresence>{open&&(<motion.aside initial={{x:'100%'}} animate={{x:0}} exit={{x:'100%'}} transition={{ease}}>
       <button className="text" onClick={()=>setOpen(false)}>Close</button>

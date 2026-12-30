@@ -9,11 +9,10 @@ export default function Journal(){
   const list=ARTICLES.filter((a)=>cat==='All'||a.category===cat);
   return(<section className="page">
     <h2>Coffee Care Journal</h2>
-    <div className="row">{['All',...CATEGORIES].map((c)=><button key={c} className={cat===c?'btn fill':'btn'} aria-pressed={cat===c} onClick={()=>setCat(c)}>{c}</button>)}</div>
+    <div className="row">{['All',...CATEGORIES.filter((c)=>ARTICLES.some((a)=>a.category===c))].map((c)=><button key={c} className={cat===c?'btn fill':'btn'} aria-pressed={cat===c} onClick={()=>setCat(c)}>{c}</button>)}</div>
     <div className="grid">{list.map((a,i)=>(<Reveal key={a.slug} delay={i*0.1}><article>
       <p className="kicker">{a.category}</p><h3>{a.title}</h3>
-      <Link className="btn" href={`/journal/${a.slug}`}>{a.body?'Read':'Coming soon'}</Link>
+      <Link className="btn" href={`/journal/${a.slug}`}>Read</Link>
     </article></Reveal>))}</div>
-    {!list.length&&<p className="row">No articles here yet.</p>}
   </section>);
 }

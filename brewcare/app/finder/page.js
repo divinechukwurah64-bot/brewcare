@@ -29,7 +29,7 @@ export default function Finder(){
       {entry?.products?.length?(<div className="grid">{entry.products.map((m)=>{const p=PRODUCTS.find((x)=>x.slug===m.slug);return(<article key={m.slug}><h3>{p.name}</h3><p>Checked {m.checked}. Source: {m.source}</p><Link className="btn" href={`/shop/${m.slug}`}>View Product</Link></article>)})}</div>)
       :(<><p>We have not verified any products for this model yet, so we will not guess.</p><Link className="btn" href="/contact">Ask us about your machine</Link></>)}
       <h2 style={{marginTop:'3rem'}}>Care routine</h2>
-      {entry?.routine?.length?entry.routine.map((r)=>(<div className="step" key={r.task}><b>{r.when}</b><p>{r.task}</p>{r.slug&&<Link href={`/shop/${r.slug}`}><u>See products</u></Link>}<small>Source: {r.source}</small></div>))
+      {entry?.routine?.length?entry.routine.map((r)=>(<div className="step" key={r.task}><b>{r.when}</b><p>{r.task}</p>{r.slug&&<Link href={`/shop/${r.slug}`}><u>About this product type</u></Link>}<small>Source: {r.source}</small></div>))
       :<p>We have not checked a schedule for this model yet. Follow your machine manual.</p>}
       <p className="row">Cleaning removes coffee oils. Descaling removes limescale. <Link href="/journal/cleaning-vs-descaling"><u>Read the difference</u></Link></p>
     </Reveal>)}
