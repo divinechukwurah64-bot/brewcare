@@ -1,7 +1,7 @@
 header{color:var(--brown);align-items:center}
 .right{display:flex;align-items:center;gap:1.3rem}
 .burger,.pill{display:none}
-@media (max-width:800px){
+@media (max-width:1020px){
   header{flex-wrap:nowrap;padding-top:calc(.8rem + env(safe-area-inset-top,0px))}
   header.away{transform:translateY(-100%);opacity:0;visibility:hidden}
   nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--cream);padding:0 5vw;max-height:0;overflow:hidden;visibility:hidden;transition:.3s}

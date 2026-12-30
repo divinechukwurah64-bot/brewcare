@@ -1,6 +1,38 @@
 'use client';
 import Link from 'next/link';
 import {useState} from 'react';
-import {Products,Reveal} from '../ui';
-import {MACHINES} from '../../lib/data';
-export default function Finder(){const [brand,setBrand]=useState('');const [model,setModel]=useState('');return(<section className="page"><h2>Find your machine</h2><div className="row">{Object.keys(MACHINES).map((b)=>(<button key={b} className={brand===b?'btn fill':'btn'} onClick={()=>{setBrand(b);setModel('')}}>{b}</button>))}</div>{brand&&(<Reveal key={brand}><div className="row"><select value={model} onChange={(e)=>setModel(e.target.value)} aria-label="Machine model"><option value="">Choose your model</option>{MACHINES[brand].map((m)=><option key={m}>{m}</option>)}</select></div></Reveal>)}{model&&(<div key={model}><p>No products are verified for this model yet. These are the categories we are checking.</p><Products/></div>)}<p className="row">Can't find your machine? <Link href="/contact"><u>Contact us for help.</u></Link></p></section>)}
+import {Reveal} from '../ui';
+import {MACHINES,MATCHES,PRODUCTS} from '../../lib/data';
+
+export default function Finder(){
+  const [brand,setBrand]=useState('');
+  const [query,setQuery]=useState('');
+  const [variant,setVariant]=useState('');
+  const models=MACHINES[brand]||[];
+  const typed=query.trim();
+  const model=models.find((m)=>m.toLowerCase()===typed.toLowerCase());
+  const base=model&&MATCHES[`${brand}|${model}`];
+  const entry=base?.variants?MATCHES[`${brand}|${model}|${variant}`]:base;
+  const needsVariant=base?.variants&&!variant;
+  return(<section className="page">
+    <h2>Find your machine</h2>
+    <div className="row">{Object.keys(MACHINES).map((b)=>(<button key={b} className={brand===b?'btn fill':'btn'} aria-pressed={brand===b} onClick={()=>{setBrand(b);setQuery('');setVariant('')}}>{b}</button>))}</div>
+    <div className="row">
+      <input list="models" value={query} disabled={!brand} style={{width:'min(100%,420px)'}} aria-label="Coffee machine model" placeholder="Enter your coffee machine model…" onChange={(e)=>{setQuery(e.target.value);setVariant('')}}/>
+      <datalist id="models">{models.map((m)=><option key={m} value={m}/>)}</datalist>
+      {base?.variants&&(<select value={variant} aria-label="Model variant" onChange={(e)=>setVariant(e.target.value)}><option value="">Choose your variant</option>{base.variants.map((v)=><option key={v}>{v}</option>)}</select>)}
+    </div>
+    {!brand&&<p className="row">Choose a brand to start.</p>}
+    <div aria-live="polite">
+    {brand&&typed&&!needsVariant&&(<Reveal key={`${model||'other'}${variant}`}>
+      <h2 style={{marginTop:'3rem'}}>Compatible products</h2>
+      {entry?.products?.length?(<div className="grid">{entry.products.map((m)=>{const p=PRODUCTS.find((x)=>x.slug===m.slug);return(<article key={m.slug}><h3>{p.name}</h3><p>Checked {m.checked}. Source: {m.source}</p><Link className="btn" href={`/shop/${m.slug}`}>View Product</Link></article>)})}</div>)
+      :(<><p>We have not verified any products for this model yet, so we will not guess.</p><Link className="btn" href="/contact">Ask us about your machine</Link></>)}
+      <h2 style={{marginTop:'3rem'}}>Care routine</h2>
+      {entry?.routine?.length?entry.routine.map((r)=>(<div className="step" key={r.task}><b>{r.when}</b><p>{r.task}</p>{r.slug&&<Link href={`/shop/${r.slug}`}><u>See products</u></Link>}<small>Source: {r.source}</small></div>))
+      :<p>We have not checked a schedule for this model yet. Follow your machine manual.</p>}
+      <p className="row">Cleaning removes coffee oils. Descaling removes limescale. <Link href="/journal/cleaning-vs-descaling"><u>Read the difference</u></Link></p>
+    </Reveal>)}
+    </div>
+  </section>);
+}

@@ -7,7 +7,7 @@ import './nav.css';
 
 const Cart=createContext(null);
 const ease=[0.2,0.7,0.2,1];
-const LINKS=[['/','Home'],['/shop','Shop'],['/finder','Find Your Machine'],['/about','About'],['/contact','Contact']];
+const LINKS=[['/','Home'],['/shop','Shop'],['/finder','Find Your Machine'],['/compare','Compare'],['/journal','Journal'],['/about','About'],['/contact','Contact']];
 
 function Header({count,openCart}){
   const [solid,setSolid]=useState(false);
