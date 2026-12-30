@@ -59,3 +59,10 @@ export const ARTICLES=[
     ['Try this','Change one thing at a time. Grind a little coarser or use slightly less coffee.'],
     ['Check upkeep','A blocked filter basket or a machine that needs descaling can slow the flow too.']]},
 ];
+
+// Individual products. Compatibility lives only in MATCHES, which refers to these slugs.
+// Shape: {slug,category,name,brand,price,pack,image,use}  price in GBP, pack = number of units, unknown = null
+// slug must be unique and differ from the category slugs in PRODUCTS.
+export const PRODUCT_ITEMS=[];
+
+export const modelsFor=(slug)=>Object.entries(MATCHES).filter(([,m])=>m.products?.some((p)=>p.slug===slug)).map(([k])=>k.split('|').join(' '));

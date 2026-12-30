@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import {createContext,useContext,useEffect,useState} from 'react';
 import {AnimatePresence,MotionConfig,motion,useMotionValueEvent,useScroll,useTransform} from 'framer-motion';
-import {PRODUCTS} from '../lib/data';
+import {PRODUCTS,PRODUCT_ITEMS} from '../lib/data';
 import './nav.css';
 
 const Cart=createContext(null);
@@ -57,7 +57,7 @@ export function Shell({children}){
       <button className="text" onClick={()=>setOpen(false)}>Close</button>
       <h2>Your cart</h2>
       {count===0&&<p>Your cart is empty.</p>}
-      {PRODUCTS.filter((p)=>items[p.slug]).map((p)=>(<p key={p.slug}>{p.name} x {items[p.slug]} <button className="text" onClick={()=>remove(p.slug)}>Remove</button></p>))}
+      {[...PRODUCTS,...PRODUCT_ITEMS].filter((p)=>items[p.slug]).map((p)=>(<p key={p.slug}>{p.name} x {items[p.slug]} <button className="text" onClick={()=>remove(p.slug)}>Remove</button></p>))}
       <p>Checkout opens once supplier, delivery and payments are confirmed.</p>
     </motion.aside>)}</AnimatePresence>
   </Cart.Provider></MotionConfig>);
@@ -85,9 +85,13 @@ export function Products(){
   </Reveal>))}</div>);
 }
 
+// Set to true only when real products, fulfilment and checkout are connected.
+const PURCHASING=false;
+
 export function AddToCart({slug}){
   const add=useContext(Cart);
   const [qty,setQty]=useState(1);
+  if(!PURCHASING)return(<div className="row"><button className="btn" disabled>Not yet available to buy</button></div>);
   return(<div className="row">
     <input type="number" min="1" max="20" value={qty} aria-label="Quantity" onChange={(e)=>setQty(Math.max(1,Number(e.target.value)||1))}/>
     <button className="btn fill" onClick={()=>add(slug,qty)}>Add to Cart</button>

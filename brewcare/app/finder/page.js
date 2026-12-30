@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import {useState} from 'react';
 import {Reveal} from '../ui';
-import {MACHINES,MATCHES,PRODUCTS} from '../../lib/data';
+import {MACHINES,MATCHES,PRODUCT_ITEMS} from '../../lib/data';
 
 export default function Finder(){
   const [brand,setBrand]=useState('');
@@ -13,6 +13,7 @@ export default function Finder(){
   const model=models.find((m)=>m.toLowerCase()===typed.toLowerCase());
   const base=model&&MATCHES[`${brand}|${model}`];
   const entry=base?.variants?MATCHES[`${brand}|${model}|${variant}`]:base;
+  const found=(entry?.products||[]).map((m)=>({...m,item:PRODUCT_ITEMS.find((x)=>x.slug===m.slug)})).filter((m)=>m.item);
   const needsVariant=base?.variants&&!variant;
   return(<section className="page">
     <h2>Find your machine</h2>
@@ -26,7 +27,7 @@ export default function Finder(){
     <div aria-live="polite">
     {brand&&typed&&!needsVariant&&(<Reveal key={`${model||'other'}${variant}`}>
       <h2 style={{marginTop:'3rem'}}>Compatible products</h2>
-      {entry?.products?.length?(<div className="grid">{entry.products.map((m)=>{const p=PRODUCTS.find((x)=>x.slug===m.slug);return(<article key={m.slug}><h3>{p.name}</h3><p>Checked {m.checked}. Source: {m.source}</p><Link className="btn" href={`/shop/${m.slug}`}>View Product</Link></article>)})}</div>)
+      {found.length?(<div className="grid">{found.map((m)=>(<article key={m.slug}><h3>{m.item.name}</h3><p>Checked {m.checked}. Source: {m.source}</p><Link className="btn" href={`/shop/${m.slug}`}>View Product</Link></article>))}</div>)
       :(<><p>We have not verified any products for this model yet, so we will not guess.</p><Link className="btn" href="/contact">Ask us about your machine</Link></>)}
       <h2 style={{marginTop:'3rem'}}>Care routine</h2>
       {entry?.routine?.length?entry.routine.map((r)=>(<div className="step" key={r.task}><b>{r.when}</b><p>{r.task}</p>{r.slug&&<Link href={`/shop/${r.slug}`}><u>About this product type</u></Link>}<small>Source: {r.source}</small></div>))
