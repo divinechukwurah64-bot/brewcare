@@ -2,6 +2,11 @@ import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import '../../extra.css';
 import {ARTICLES} from '../../../lib/data';
+export async function generateMetadata({params}){
+  const {slug}=await params;
+  const a=ARTICLES.find((x)=>x.slug===slug);
+  return a?{title:`${a.title} | BrewCare`,description:a.body[0][1]}:{};
+}
 export default async function Article({params}){
   const {slug}=await params;
   const a=ARTICLES.find((x)=>x.slug===slug);

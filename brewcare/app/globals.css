@@ -8,3 +8,5 @@ h1{font-size:clamp(3rem,9vw,7.5rem);line-height:1;letter-spacing:-.045em;font-we
 input,select,textarea{font:inherit;padding:.85rem;border-radius:14px;border:1px solid #30231f33;background:#fffaf2}form{display:grid;gap:1rem;max-width:600px;margin-top:2rem}aside{position:fixed;inset:0 0 0 auto;width:min(380px,100%);z-index:40;background:var(--cream);padding:2rem;overflow:auto;box-shadow:-20px 0 60px #0004}footer{background:var(--brown);color:var(--cream);padding:4rem 5vw;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem}footer a{display:block}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 .step{border-top:1px solid #30231f26;padding:1rem 0}.step small{display:block}
+.fineprint{font-size:.85rem;margin-top:.75rem}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--copper);outline-offset:3px}

@@ -12,6 +12,7 @@ export const COMPARE=[
 export const CATEGORIES=['Cleaning','Descaling','Filters','Troubleshooting','Machine Guides'];
 // Add an entry only after checking the manufacturer's guidance. Key: 'Brand|Model' or 'Brand|Model|Variant'.
 // products stays empty until a supplier confirms compatibility.
+// A product entry is shown only when it is {slug,status:'verified',source,checked}.
 const SM='Sage Barista Express BES875/SES875 manual';
 const DM="De'Longhi Magnifica S ECAM22.110 manual and support page";
 export const MATCHES={
@@ -63,6 +64,20 @@ export const ARTICLES=[
 // Individual products. Compatibility lives only in MATCHES, which refers to these slugs.
 // Shape: {slug,category,name,brand,price,pack,image,use}  price in GBP, pack = number of units, unknown = null
 // slug must be unique and differ from the category slugs in PRODUCTS.
-export const PRODUCT_ITEMS=[];
+const NOTE='Not yet stocked. Awaiting supplier confirmation.';
+const item=(slug,category,brand,name,pack)=>({slug,category,brand,name,pack,price:null,image:null,use:null,text:NOTE,availability:'pending',affiliateUrl:null});
+export const PRODUCT_ITEMS=[
+  item('sage-cleaning-tablets-sec250','cleaning-tablets','Sage','Sage cleaning tablets (SEC250)',8),
+  item('sage-descaler-bes007uk','descaling','Sage','Sage The Descaler (BES007UK)',8),
+  item('delonghi-ecodecalk-dlsc500','descaling',"De'Longhi","De'Longhi EcoDecalk descaler 500 ml (DLSC500)",5),
+  item('sage-claroswiss-filter-bes008','water-filters','Sage','Sage ClaroSwiss water filter (BES008)',null),
+  item('delonghi-water-filter-dlsc002','water-filters',"De'Longhi","De'Longhi water filter (DLSC002)",null),
+];
 
-export const modelsFor=(slug)=>Object.entries(MATCHES).filter(([,m])=>m.products?.some((p)=>p.slug===slug)).map(([k])=>k.split('|').join(' '));
+export const modelsFor=(slug)=>Object.entries(MATCHES).filter(([,m])=>m.products?.some((p)=>p.slug===slug&&p.status==='verified')).map(([k])=>k.split('|').join(' '));
+
+// Link each routine step to the document it came from.
+const SOURCE_URLS={[SM]:SAGE.url,[DM]:DL.url};
+Object.values(MATCHES).forEach((m)=>m.routine?.forEach((r)=>{r.sourceUrl=SOURCE_URLS[r.source]}));
+
+export const AFFILIATE_DISCLOSURE='Some links on BrewCare are referral links. If you buy through them, BrewCare may earn a commission.';

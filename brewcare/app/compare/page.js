@@ -9,6 +9,7 @@ const columns=()=>PRODUCT_ITEMS.length
   :COMPARE.map((c)=>({...c,name:PRODUCTS.find((p)=>p.slug===c.slug).name}));
 
 const ROWS=[
+  ['Availability',(c)=>c.text??'No products listed yet'],
   ['Purpose',(c)=>c.purpose??'General upkeep'],
   ['Not a substitute',(c)=>c.notFor??'Cleaning or descaling products'],
   ['Compatible models',(c)=>modelsFor(c.slug).join(', ')||'None verified yet'],
