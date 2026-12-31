@@ -1,6 +1,6 @@
 const u=(id)=>`https://images.unsplash.com/photo-${id}?fm=jpg&q=75&w=1600&auto=format&fit=crop`;
 export const PHOTOS={machine:u('1607273177127-47ec33b5be3f'),pour:u('1777558578066-44266564ee65')};
-export const PRODUCTS=[{slug:'cleaning-tablets',name:'Cleaning Tablets',text:'Lifts coffee oils and residue from the brew path.'},{slug:'descaling',name:'Descaling Products',text:'Clears limescale left behind by hard water.'},{slug:'water-filters',name:'Water Filters',text:'Reduces scale-forming minerals before they get in.'},{slug:'maintenance',name:'Machine Maintenance',text:'Brushes and cloths for routine upkeep.'}];
+export const PRODUCTS=[{slug:'cleaning-tablets',name:'Cleaning Tablets',text:'Lifts coffee oils and residue from the brew path.'},{slug:'descaling',name:'Descaling Products',text:'Clears limescale left behind by hard water.'},{slug:'water-filters',name:'Water Filters',text:'Reduces scale-forming minerals before they get in.'},{slug:'maintenance',name:'Cleaning Accessories',text:'Brushes and cloths for routine upkeep.'}];
 export const MACHINES={Sage:['Barista Express','Bambino Plus'],"De'Longhi":['Magnifica S','Dedica'],Philips:['2200 Series','3200 LatteGo'],Gaggia:['Classic','Magenta'],Breville:['Barista Max','Bijou']};
 
 export const COMPARE=[
@@ -64,14 +64,83 @@ export const ARTICLES=[
 // Individual products. Compatibility lives only in MATCHES, which refers to these slugs.
 // Shape: {slug,category,name,brand,price,pack,image,use}  price in GBP, pack = number of units, unknown = null
 // slug must be unique and differ from the category slugs in PRODUCTS.
-const NOTE='Not yet stocked. Awaiting supplier confirmation.';
-const item=(slug,category,brand,name,pack)=>({slug,category,brand,name,pack,price:null,image:null,use:null,text:NOTE,availability:'pending',affiliateUrl:null});
+// price stays null until an approved supplier price exists.
 export const PRODUCT_ITEMS=[
-  item('sage-cleaning-tablets-sec250','cleaning-tablets','Sage','Sage cleaning tablets (SEC250)',8),
-  item('sage-descaler-bes007uk','descaling','Sage','Sage The Descaler (BES007UK)',8),
-  item('delonghi-ecodecalk-dlsc500','descaling',"De'Longhi","De'Longhi EcoDecalk descaler 500 ml (DLSC500)",5),
-  item('sage-claroswiss-filter-bes008','water-filters','Sage','Sage ClaroSwiss water filter (BES008)',null),
-  item('delonghi-water-filter-dlsc002','water-filters',"De'Longhi","De'Longhi water filter (DLSC002)",null),
+ {
+  "slug": "sage-cleaning-tablets-bec250uk",
+  "category": "cleaning-tablets",
+  "brand": "Sage",
+  "name": "Espresso Cleaning Tablets",
+  "sku": "BEC250UK",
+  "pack": 8,
+  "text": "Removes coffee oils and residue.",
+  "info": "https://www.sageappliances.com/en-gb/product/bec250uk",
+  "price": null,
+  "image": null,
+  "use": null,
+  "availability": "pending",
+  "affiliateUrl": null
+ },
+ {
+  "slug": "sage-descaler",
+  "category": "descaling",
+  "brand": "Sage",
+  "name": "Machine Descaler",
+  "sku": "SCC101NEU0ZEU1",
+  "pack": null,
+  "text": "Removes limescale. Check your model before use.",
+  "info": "https://www.sageappliances.com/en-gb/product/scc101neu0zeu1",
+  "price": null,
+  "image": null,
+  "use": null,
+  "availability": "pending",
+  "affiliateUrl": null
+ },
+ {
+  "slug": "sage-claroswiss-filter",
+  "category": "water-filters",
+  "brand": "Sage",
+  "name": "ClaroSwiss Water Filter",
+  "sku": "SES008WHT0NEU1",
+  "pack": null,
+  "text": "Fit depends on your machine’s production batch. Check before buying.",
+  "info": "https://www.sageappliances.com/en-gb/product/ses008wht0neu1",
+  "price": null,
+  "image": null,
+  "use": null,
+  "availability": "pending",
+  "affiliateUrl": null
+ },
+ {
+  "slug": "delonghi-ecodecalk-dlsc500",
+  "category": "descaling",
+  "brand": "De'Longhi",
+  "name": "EcoDecalk Descaler 500 ml",
+  "sku": "DLSC500",
+  "pack": 5,
+  "text": "Descaler for De’Longhi coffee machines. Check your manual.",
+  "info": "https://www.delonghi.com/en-gb/p/descalers-and-water-filters-decalk-care--500-ml--bottle-with-5-doses/DLSC500.html",
+  "price": null,
+  "image": null,
+  "use": null,
+  "availability": "pending",
+  "affiliateUrl": null
+ },
+ {
+  "slug": "delonghi-water-filter-dlsc002",
+  "category": "water-filters",
+  "brand": "De'Longhi",
+  "name": "Water Filter",
+  "sku": "DLSC002",
+  "pack": null,
+  "text": "For De’Longhi automatic machines. Check your model takes it.",
+  "info": "https://www.delonghi.com/en-gb/p/descalers-and-water-filters-water-filter--softener-and-purifier/DLSC002.html",
+  "price": null,
+  "image": null,
+  "use": null,
+  "availability": "pending",
+  "affiliateUrl": null
+ }
 ];
 
 export const modelsFor=(slug)=>Object.entries(MATCHES).filter(([,m])=>m.products?.some((p)=>p.slug===slug&&p.status==='verified')).map(([k])=>k.split('|').join(' '));
@@ -80,7 +149,7 @@ export const modelsFor=(slug)=>Object.entries(MATCHES).filter(([,m])=>m.products
 const SOURCE_URLS={[SM]:SAGE.url,[DM]:DL.url};
 Object.values(MATCHES).forEach((m)=>m.routine?.forEach((r)=>{r.sourceUrl=SOURCE_URLS[r.source]}));
 
-export const AFFILIATE_DISCLOSURE='Some links on BrewCare are referral links. If you buy through them, BrewCare may earn a commission.';
+export const AFFILIATE_DISCLOSURE='Ad — We earn commission on qualifying purchases through these links.';
 
 // Topic photos from Unsplash (Unsplash License). They illustrate the subject, not a specific product or model.
 const photo=(id)=>`https://images.unsplash.com/photo-${id}?fm=jpg&q=70&w=900&auto=format&fit=crop`;
@@ -92,3 +161,14 @@ const ARTICLE_PHOTOS={
   'why-is-my-coffee-bitter':[photo('1777558578066-44266564ee65'),'Espresso pouring into a small glass'],
 };
 ARTICLES.forEach((a)=>{[a.image,a.alt]=ARTICLE_PHOTOS[a.slug]||[]});
+
+// Product and machine images: used on the owner’s confirmation that Ventori allows it.
+const IMAGES={
+ "sage-cleaning-tablets-bec250uk": "https://assets.breville.com/cdn-cgi/image/width=600,format=auto,quality=75/https://www.breville.com/content/dam/breville/uk/catalog/products/images/bec/bec250uk/pdp.jpg?pdp",
+ "sage-descaler": "https://assets-dam.foodthinkers.com/ZKCA55LU/at/kmc3rtcxjz79r97m6n77b9c9/SCC101_NEU_EMEA_Product_Front_View_01_RGB_v4.png?format=png&width=600",
+ "sage-claroswiss-filter": "https://assets.breville.com/cdn-cgi/image/width%3D333%2Cformat%3Dauto%2Cquality%3D75/BES008WHT0NUC1/pdp1.png?pdp=",
+ "delonghi-ecodecalk-dlsc500": "https://dam.delonghi.com/902x902/assets/383283",
+ "delonghi-water-filter-dlsc002": "https://dam.delonghi.com/902x902/assets/380819"
+};
+PRODUCT_ITEMS.forEach((p)=>{p.image=IMAGES[p.slug]??null});
+export const MACHINE_IMAGES={"Sage|Barista Express":"https://assets.sageappliances.com/cdn-cgi/image/width%3D333%2Cformat%3Dauto%2Cquality%3D75/BES875/SES875BSS2EEU1A/pdp.png?pdp=","De'Longhi|Magnifica S":"https://dam.delonghi.com/902x902/assets/223655"};

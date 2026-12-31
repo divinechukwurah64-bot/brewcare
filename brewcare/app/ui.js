@@ -2,8 +2,9 @@
 import Link from 'next/link';
 import {createContext,useContext,useEffect,useState} from 'react';
 import {AnimatePresence,MotionConfig,motion,useMotionValueEvent,useScroll,useTransform} from 'framer-motion';
-import {PRODUCTS,PRODUCT_ITEMS} from '../lib/data';
+import {PRODUCTS,PRODUCT_ITEMS,modelsFor} from '../lib/data';
 import './nav.css';
+import Art from './art';
 
 const Cart=createContext(null);
 const ease=[0.2,0.7,0.2,1];
@@ -27,7 +28,7 @@ function Header({count,openCart}){
         <nav id="menu" className={menu?'open':''}>
           {LINKS.map(([href,label])=><Link key={href} href={href} onClick={()=>setMenu(false)}>{label}</Link>)}
         </nav>
-        <button className="text" onClick={()=>{setMenu(false);openCart()}}>Cart ({count})</button>
+        
         <button className={`burger ${menu?'x':''}`} aria-label="Menu" aria-expanded={menu} aria-controls="menu" onClick={()=>setMenu(!menu)}><i/><i/><i/></button>
       </div>
     </header>
@@ -51,7 +52,7 @@ export function Shell({children}){
     <main>{children}</main>
     <footer>
       <div><b>BrewCare</b><p>Keep your coffee tasting its best.</p></div>
-      <div><Link href="/about">About BrewCare</Link><Link href="/contact">Contact</Link>{['shipping','returns','privacy','terms','affiliate'].map((p)=>(<Link key={p} href={`/policies/${p}`}>{p[0].toUpperCase()+p.slice(1)}</Link>))}</div>
+      <div><Link href="/about">About BrewCare</Link><Link href="/#faq">FAQ</Link><Link href="/contact">Contact</Link>{['shipping','returns','privacy','terms','affiliate'].map((p)=>(<Link key={p} href={`/policies/${p}`}>{p[0].toUpperCase()+p.slice(1)}</Link>))}</div>
     </footer>
     <AnimatePresence>{open&&(<motion.aside initial={{x:'100%'}} animate={{x:0}} exit={{x:'100%'}} transition={{ease}}>
       <button className="text" onClick={()=>setOpen(false)}>Close</button>
@@ -79,9 +80,14 @@ export function Hero({title,image,children}){
   </section>);
 }
 
+export function ProductCard({p}){
+  return(<article><Link href={`/shop/${p.slug}`}><Art src={p.image} kind={p.category} label={p.name}/></Link>
+    <small>{p.brand}, {p.sku}</small><h3>{p.name}</h3><p>{p.text}</p><p>{modelsFor(p.slug).length?`Verified for ${modelsFor(p.slug).join(', ')}`:'Check compatibility before buying'}</p><p><b>Check latest price</b></p><Link className="btn" href={`/shop/${p.slug}`}>View Product</Link></article>);
+}
+
 export function Products(){
   return(<div className="grid">{PRODUCTS.map((p,i)=>(<Reveal key={p.slug} delay={i*0.1}>
-    <motion.article whileHover={{y:-10}}><div className="soon">Product photo to follow</div><h3>{p.name}</h3><p>{p.text}</p><p>Price and compatibility to be confirmed</p><Link className="btn" href={`/shop/${p.slug}`}>View Product</Link></motion.article>
+    <motion.article whileHover={{y:-10}}><Art kind={p.slug} label={p.name}/><h3>{p.name}</h3><p>{p.text}</p><Link className="btn" href={`/shop/${p.slug}`}>View Product</Link></motion.article>
   </Reveal>))}</div>);
 }
 

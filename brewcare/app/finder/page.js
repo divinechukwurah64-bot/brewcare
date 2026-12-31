@@ -2,7 +2,8 @@
 import Link from 'next/link';
 import {useState} from 'react';
 import {Reveal} from '../ui';
-import {MACHINES,MATCHES,PRODUCT_ITEMS} from '../../lib/data';
+import Art from '../art';
+import {MACHINES,MATCHES,PRODUCT_ITEMS,MACHINE_IMAGES} from '../../lib/data';
 
 export default function Finder(){
   const [brand,setBrand]=useState('');
@@ -27,6 +28,7 @@ export default function Finder(){
     <div aria-live="polite">
     {brand&&typed&&!model&&<p className="row" role="status">We could not match that model. Check the label on your machine or <Link href="/contact"><u>contact us</u></Link>.</p>}
     {model&&!needsVariant&&(<Reveal key={`${model}${variant}`}>
+      <div className="machine"><Art src={MACHINE_IMAGES[`${brand}|${model}`]} kind="machine" label={`${brand} ${model}`}/></div>
       <h2 style={{marginTop:'3rem'}}>Compatible products</h2>
       {found.length?(<div className="grid">{found.map((m)=>(<article key={m.slug}><h3>{m.item.name}</h3><p>Checked {m.checked}. Source: {m.source}</p><Link className="btn" href={`/shop/${m.slug}`}>View Product</Link></article>))}</div>)
       :(<><p>We have not verified any products for this model yet, so we will not guess.</p><Link className="btn" href="/contact">Ask us about your machine</Link></>)}
