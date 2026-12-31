@@ -17,7 +17,7 @@ const SM='Sage Barista Express BES875/SES875 manual';
 const DM="De'Longhi Magnifica S ECAM22.110 manual and support page";
 export const MATCHES={
   'Sage|Barista Express':{variants:['BES875 / SES875']},
-  'Sage|Barista Express|BES875 / SES875':{products:[],routine:[
+  'Sage|Barista Express|BES875 / SES875':{products:[{slug:'sage-cleaning-tablets-bec250uk',status:'verified',source:'Sage product page, Works With list',checked:'31 December 2026'}],routine:[
     {when:'After use',task:'Rinse the filter basket and portafilter. After milk, wipe the steam wand and give a short burst of steam.',source:SM},
     {when:'When the CLEAN ME light comes on',task:'Run the cleaning cycle with the cleaning disc and a tablet.',slug:'cleaning-tablets',source:SM},
     {when:'Every 3 months or 40 litres',task:'Replace the water filter (40 litres applies at water hardness level 4).',slug:'water-filters',source:SM},
@@ -164,7 +164,7 @@ ARTICLES.forEach((a)=>{[a.image,a.alt]=ARTICLE_PHOTOS[a.slug]||[]});
 
 // Product and machine images: used on the owner’s confirmation that Ventori allows it.
 const IMAGES={
- "sage-cleaning-tablets-bec250uk": "https://assets.breville.com/cdn-cgi/image/width=600,format=auto,quality=75/https://www.breville.com/content/dam/breville/uk/catalog/products/images/bec/bec250uk/pdp.jpg?pdp",
+ "sage-cleaning-tablets-bec250uk": "https://www.breville.com/content/dam/breville/uk/catalog/products/images/bec/bec250uk/pdp.jpg?pdp",
  "sage-descaler": "https://assets-dam.foodthinkers.com/ZKCA55LU/at/kmc3rtcxjz79r97m6n77b9c9/SCC101_NEU_EMEA_Product_Front_View_01_RGB_v4.png?format=png&width=600",
  "sage-claroswiss-filter": "https://assets.breville.com/cdn-cgi/image/width%3D333%2Cformat%3Dauto%2Cquality%3D75/BES008WHT0NUC1/pdp1.png?pdp=",
  "delonghi-ecodecalk-dlsc500": "https://dam.delonghi.com/902x902/assets/383283",
