@@ -18,7 +18,7 @@ export default async function Product({params}){
   const models=modelsFor(slug);
   const canRefer=Boolean(item?.affiliateUrl)&&item.availability==='available';
   return(<section className="page split">
-    {item?.image?<img className="photo" src={item.image} alt={item.name}/>:<div className="soon">Product photo to follow</div>}
+    {item?.image?<img className="photo" src={item.image} alt={item.name}/>:null}
     <div>
       <h2>{p.name}</h2>
       {p.brand&&<p>{p.brand}</p>}
