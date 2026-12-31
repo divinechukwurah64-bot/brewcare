@@ -81,3 +81,14 @@ const SOURCE_URLS={[SM]:SAGE.url,[DM]:DL.url};
 Object.values(MATCHES).forEach((m)=>m.routine?.forEach((r)=>{r.sourceUrl=SOURCE_URLS[r.source]}));
 
 export const AFFILIATE_DISCLOSURE='Some links on BrewCare are referral links. If you buy through them, BrewCare may earn a commission.';
+
+// Topic photos from Unsplash (Unsplash License). They illustrate the subject, not a specific product or model.
+const photo=(id)=>`https://images.unsplash.com/photo-${id}?fm=jpg&q=70&w=900&auto=format&fit=crop`;
+const ARTICLE_PHOTOS={
+  'descale-a-sage-barista-express':[photo('1607273177127-47ec33b5be3f'),'Espresso machine'],
+  'clean-a-delonghi-magnifica-s':[photo('1767515341418-2f67d387c88c'),'Barista tools on a wooden counter'],
+  'cleaning-vs-descaling':[photo('1766250343186-847200b11032'),'Barista making coffee with an espresso machine'],
+  'replace-a-water-filter':[photo('1616556425595-93db848a50c7'),'Water pouring into a clear glass'],
+  'why-is-my-coffee-bitter':[photo('1777558578066-44266564ee65'),'Espresso pouring into a small glass'],
+};
+ARTICLES.forEach((a)=>{[a.image,a.alt]=ARTICLE_PHOTOS[a.slug]||[]});

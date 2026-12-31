@@ -13,6 +13,7 @@ export default async function Article({params}){
   if(!a)notFound();
   return(<article className="page story">
     <p className="kicker">{a.category}</p><h2>{a.title}</h2>
+    {a.image&&<img className="thumb wide" src={a.image} alt={a.alt}/>}
     {a.body.map(([h,t])=>(<div className="step" key={h}><h3>{h}</h3><p>{t}</p></div>))}
     <div className="step"><b>Sources</b>{a.sources.map((x)=>(<p key={x.url}><a href={x.url} target="_blank" rel="noreferrer"><u>{x.label}</u></a></p>))}</div>
     <div className="row"><Link className="btn fill" href={`/shop/${a.product}`}>Related products</Link><Link className="btn" href="/journal">Back to Journal</Link></div>
