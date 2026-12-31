@@ -164,7 +164,7 @@ ARTICLES.forEach((a)=>{[a.image,a.alt]=ARTICLE_PHOTOS[a.slug]||[]});
 
 // Product and machine images: used on the owner’s confirmation that Ventori allows it.
 const IMAGES={
- "sage-cleaning-tablets-bec250uk": "https://www.breville.com/content/dam/breville/uk/catalog/products/images/bec/bec250uk/pdp.jpg?pdp",
+ "sage-cleaning-tablets-bec250uk": "https://product-image.hbh-woolacotts.co.uk/JFnvX5qTWKkM4PW82f_ZzRk0-QI%3D/fit-in/500x500/filters%3Afill%28transparent%29/BEC250UK-1.jpg",
  "sage-descaler": "https://assets-dam.foodthinkers.com/ZKCA55LU/at/kmc3rtcxjz79r97m6n77b9c9/SCC101_NEU_EMEA_Product_Front_View_01_RGB_v4.png?format=png&width=600",
  "sage-claroswiss-filter": "https://assets.breville.com/cdn-cgi/image/width%3D333%2Cformat%3Dauto%2Cquality%3D75/BES008WHT0NUC1/pdp1.png?pdp=",
  "delonghi-ecodecalk-dlsc500": "https://dam.delonghi.com/902x902/assets/383283",
