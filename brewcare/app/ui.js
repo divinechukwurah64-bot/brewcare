@@ -81,7 +81,7 @@ export function Hero({title,image,children}){
 
 export function Products(){
   return(<div className="grid">{PRODUCTS.map((p,i)=>(<Reveal key={p.slug} delay={i*0.1}>
-    <motion.article whileHover={{y:-10}}><h3>{p.name}</h3><p>{p.text}</p><p>Price and compatibility to be confirmed</p><Link className="btn" href={`/shop/${p.slug}`}>View Product</Link></motion.article>
+    <motion.article whileHover={{y:-10}}><div className="soon">Product photo to follow</div><h3>{p.name}</h3><p>{p.text}</p><p>Price and compatibility to be confirmed</p><Link className="btn" href={`/shop/${p.slug}`}>View Product</Link></motion.article>
   </Reveal>))}</div>);
 }
 
