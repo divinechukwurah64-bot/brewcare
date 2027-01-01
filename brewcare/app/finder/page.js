@@ -4,7 +4,7 @@ import {useState} from 'react';
 import './finder.css';
 import {Reveal} from '../ui';
 import Art from '../art';
-import {MACHINES,MATCHES,PRODUCT_ITEMS,MACHINE_IMAGES} from '../../lib/data';
+import {MACHINES,MATCHES,PRODUCT_ITEMS,MACHINE_IMAGES,BRAND_IMAGES} from '../../lib/data';
 
 export default function Finder(){
   const [brand,setBrand]=useState('');
@@ -32,6 +32,7 @@ export default function Finder(){
       {base?.variants&&(<select value={variant} aria-label="Model variant" onChange={(e)=>setVariant(e.target.value)}><option value="">Choose your variant</option>{base.variants.map((v)=><option key={v}>{v}</option>)}</select>)}
     </div>
     {!brand&&<p className="row">Choose a brand to start.</p>}
+    {brand&&!model&&BRAND_IMAGES[brand]&&<div className="machine"><Art src={BRAND_IMAGES[brand]} label={`${brand} coffee machines`}/></div>}
     <div aria-live="polite">
     {brand&&typed&&!model&&<p className="row" role="status">We could not match that model. Check the label on your machine or <Link href="/contact"><u>contact us</u></Link>.</p>}
     {model&&!needsVariant&&(<Reveal key={`${model}${variant}`}>

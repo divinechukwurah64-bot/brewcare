@@ -13,3 +13,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .logo{display:inline-flex;align-items:center;gap:.55rem}.logo::before{content:'';width:34px;height:34px;background:url('/logo.svg') center/contain no-repeat}
 .art{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:16px;margin-bottom:1rem}
 img.art:not(.shot){object-fit:cover;aspect-ratio:4/3}
+.nameplate{display:flex;flex-direction:column;justify-content:center;gap:.4rem;min-height:140px;padding:1.5rem;margin-bottom:1rem;border:1px solid #b8795055;border-radius:16px;background:#fffaf2;text-align:center}
+.nameplate b{font-size:1.25rem;line-height:1.3}
+.nameplate small{color:#8a5433}

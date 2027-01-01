@@ -4,3 +4,6 @@
 .combo li button{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:.75rem 1rem;border-radius:12px;cursor:pointer}
 .combo li button:hover,.combo li button:focus-visible,.combo li[aria-selected=true] button{background:#eadfce}
 .combo .hint{padding:.5rem 1rem;font-size:.85rem;color:#8a5433}
+.machine{max-width:420px;margin:2.5rem 0;padding:1.25rem;background:#fff;border-radius:24px}
+.machine .art.shot{width:100%;aspect-ratio:1;object-fit:contain;margin:0}
+.machine .nameplate{margin:0;border:0;background:none}

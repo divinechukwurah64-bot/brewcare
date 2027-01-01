@@ -206,3 +206,40 @@ const MORE_MODELS={
   Breville:['Barista Max+','Barista Mini'],
 };
 Object.entries(MORE_MODELS).forEach(([brand,list])=>{MACHINES[brand]=[...new Set([...(MACHINES[brand]??[]),...list])]});
+
+// Machine photo links supplied by the client. Keep written permission on file; replace with self-hosted files when possible.
+Object.assign(MACHINE_IMAGES,{
+  'Sage|Bambino Plus':'https://elshubbo-cdn.sirv.com/ecookshop/products/SES500BSS.jpg?profile=1200',
+  'Sage|Bambino':'https://cdn.grupoelcorteingles.es/SGFM/dctm/MEDIA03/202209/30/00107741565795____12__1200x1200.jpg',
+  'Sage|Barista Pro':'https://clumsygoat.co.uk/cdn/shop/products/sage-barista-pro-coffee-machine-silver.jpg?v=1763483348&width=1946',
+  'Sage|Barista Touch':'https://bybeans.com/uploads/SES880_CAROUSEL1.png',
+  'Sage|Barista Express Impress':'https://www.way.gent/cdn/shop/files/Sage_Barista_Express_Impress_Stainless_Steel.png?v=1750854037&width=1445',
+  'Sage|Duo-Temp Pro':'https://www.breville.com/content/dam/breville/uk/catalog/products/images/bes/bes810bssuk/pdp.jpg',
+  'Sage|Dual Boiler':'https://www.breville.com/content/dam/breville/uk/catalog/products/images/bes/bes920uk/pdp.jpg',
+  'Sage|Oracle Touch':'https://breville-production-aem-assets.s3.us-west-2.amazonaws.com/BES990/SES990BSS4EEU1/pdp1.png',
+  "De'Longhi|Dedica":'https://cdn11.bigcommerce.com/s-sp9oc95xrw/products/41968/images/109249/dl1-1__91105.1753079026.386.513.png?c=2',
+  "De'Longhi|Magnifica Evo":'https://ownpetz.com/oc-content/uploads/blog/blog/5265.jpg',
+  "De'Longhi|Dinamica":'https://images.kaina24.lt/98/23/de-longhi-ecam350-50-sb-1.jpg',
+  "De'Longhi|Eletta Explore":'https://img14.360buyimg.com/pop/jfs/t1/196130/8/33690/70325/642aa669Fd33699f4/fb5d978b093753b4.png',
+  "De'Longhi|La Specialista Arte":'https://www.broadwaylifestyle.com/cdn/shop/files/74204296bffd2024935ea1eddb5d83aa.jpg?v=1767681653',
+  'Philips|1200 Series':'https://www.printink.si/content/images/thumbs/0133262_kavni-aparat-philips-series-1200-ep122000_600.jpeg',
+  'Philips|2200 Series':'https://www.mespiecesdetachees.com/media/catalog/product/cache/53eb7893423626700a06e8f0fc78f854/e/p/ep2220.jpg',
+  'Philips|3200 LatteGo':'https://img.joomcdn.net/a00f58703957a13b75f7b9c72ac82d28c06c03d3_original.jpeg',
+  'Philips|4300 Series':'https://www.mall.hr/i/92221220',
+  'Philips|5400 Series':'https://us.home-appliances.philips/cdn/shop/files/EP5447_94_00_hero_image_1646x.jpg?v=1765212441',
+  'Gaggia|Anima':'https://images.squarespace-cdn.com/content/v1/614a928a5998ba450b3477f6/1632474718821-A5K9EWHRXB1Q4W6PO8X3/gaggia_anima%2Bscont.jpg',
+  'Gaggia|Cadorna':'https://www.wholelattelove.com/cdn/shop/files/CadornaStyle_TrequartiBianco_2019.jpg?v=1727293739',
+  'Gaggia|Brera':'https://www.cafefacil.com.br/media/product/02d/cafeteira-expresso-gaggia-automatica-brera-fee.jpg',
+  'Gaggia|Classic':'https://media.johnlewis.com/i/JohnLewis/233136636alt7?%24background-off-white%24=&fmt=auto',
+  'Gaggia|Magenta':'https://www.coffeeitalia.de/wp-content/uploads/2022/05/Gaggia-Magenta-Prestige-5.jpg',
+  'Breville|Barista Max':'https://eplaneta.rs/media/catalog/product/cache/4bba7dcefa7ca6d07a06e8f0fc78f854/v/c/vcf126x01_44867.jpg',
+  'Breville|Bijou':'https://media.4rgos.it/i/Argos/9497865_R_Z001A',
+  'Breville|Barista Max+':'https://lcdn.mediagalaxy.ro/media/catalog/product/e/x/exsvcf152x01_5_ce15312c.jpg',
+  'Breville|Barista Mini':'https://www.breville.co.uk/on/demandware.static/-/Sites-master-catalog/default/dwe76b0939/images/highres/UKImages/VCF125_X_FRONT_Retouched.jpg',
+});
+export const BRAND_IMAGES={
+  Sage:'https://www.idooka.com/cdn/shop/files/9033d9e8-a9a0-49b3-b527-0c5973279243_9d11df0f-be8c-4d2c-9263-d9ce6aef71d9.jpg?v=1750687404',
+  "De'Longhi":'https://assets.wsimgs.com/wsimgs/rk/images/dp/wcm/202231/0393/delonghi-magnifica-evo-fully-automatic-espresso-machine-wi-o.jpg',
+  Philips:'https://craftcoffeespot.com/wp-content/uploads/2023/02/020-Philips-espresso-machine-lineup-1024x576.png',
+  Gaggia:'https://www.gaggia.com/app/uploads/2024/10/gaggia-vollautomaten-homebarista-1896x2560px.jpg',
+};
