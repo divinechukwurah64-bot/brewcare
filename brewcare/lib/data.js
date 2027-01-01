@@ -1,6 +1,6 @@
 const u=(id)=>`https://images.unsplash.com/photo-${id}?fm=jpg&q=75&w=1600&auto=format&fit=crop`;
 export const PHOTOS={machine:u('1607273177127-47ec33b5be3f'),pour:u('1777558578066-44266564ee65')};
-export const PRODUCTS=[{slug:'cleaning-tablets',name:'Cleaning Tablets',text:'Lifts coffee oils and residue from the brew path.'},{slug:'descaling',name:'Descaling Products',text:'Clears limescale left behind by hard water.'},{slug:'water-filters',name:'Water Filters',text:'Reduces scale-forming minerals before they get in.'},{slug:'maintenance',name:'Machine Maintenance',text:'Brushes and cloths for routine upkeep.'}];
+export const PRODUCTS=[{slug:'cleaning-tablets',name:'Cleaning Tablets',text:'Lifts coffee oils and residue from the brew path.'},{slug:'descaling',name:'Descaling Products',text:'Clears limescale left behind by hard water.'},{slug:'water-filters',name:'Water Filters',text:'Reduces scale-forming minerals before they get in.'},{slug:'maintenance',name:'Cleaning Accessories',text:'Brushes and cloths for routine upkeep.'}];
 export const MACHINES={Sage:['Barista Express','Bambino Plus'],"De'Longhi":['Magnifica S','Dedica'],Philips:['2200 Series','3200 LatteGo'],Gaggia:['Classic','Magenta'],Breville:['Barista Max','Bijou']};
 
 export const COMPARE=[
@@ -17,7 +17,7 @@ const SM='Sage Barista Express BES875/SES875 manual';
 const DM="De'Longhi Magnifica S ECAM22.110 manual and support page";
 export const MATCHES={
   'Sage|Barista Express':{variants:['BES875 / SES875']},
-  'Sage|Barista Express|BES875 / SES875':{products:[],routine:[
+  'Sage|Barista Express|BES875 / SES875':{products:[{slug:'sage-cleaning-tablets-bec250uk',status:'verified',source:'Sage product page, Works With list',checked:'31 December 2026'}],routine:[
     {when:'After use',task:'Rinse the filter basket and portafilter. After milk, wipe the steam wand and give a short burst of steam.',source:SM},
     {when:'When the CLEAN ME light comes on',task:'Run the cleaning cycle with the cleaning disc and a tablet.',slug:'cleaning-tablets',source:SM},
     {when:'Every 3 months or 40 litres',task:'Replace the water filter (40 litres applies at water hardness level 4).',slug:'water-filters',source:SM},
@@ -64,33 +64,84 @@ export const ARTICLES=[
 // Individual products. Compatibility lives only in MATCHES, which refers to these slugs.
 // Shape: {slug,category,name,brand,price,pack,image,use}  price in GBP, pack = number of units, unknown = null
 // slug must be unique and differ from the category slugs in PRODUCTS.
-const item=(slug,category,brand,name,sku,pack,text,features,compat)=>({slug,category,brand,name,sku,pack,text,features,compat,price:null,use:null,image:`/products/${category}.svg`,availability:'pending',affiliateUrl:null});
+// price stays null until an approved supplier price exists.
 export const PRODUCT_ITEMS=[
-  item('sage-cleaning-tablets-sec250','cleaning-tablets','Sage','Sage Espresso Cleaning Tablets','BEC250UK','8 tablets',
-    "Designed to remove coffee oils and residue from the machine's cleaning system, these tablets help maintain cleanliness and support consistent coffee quality.",
-    ['Helps remove coffee oils and residue','Designed for supported Sage cleaning cycles','Pack of 8 tablets'],
-    'Sage Barista Express BES875, Barista Touch BES880, Duo-Temp Pro BES810, Barista Pro BES878 and Dual Boiler BES920.'),
-  item('sage-descaler-scc101','descaling','Sage','Sage Machine Descaler','SCC101NEU0ZEU1','6 sachets',
-    'Limescale can build up inside your machine over time. This descaler helps remove deposits and support long-term maintenance of compatible Sage machines.',
-    ['Helps remove limescale deposits','Six-sachet pack','Supports routine maintenance'],
-    'Sage Barista Express BES875, Barista Touch BES880, Dual Boiler BES920 and Duo-Temp Pro BES810.'),
-  item('delonghi-ecodecalk-dlsc500','descaling',"De'Longhi","De'Longhi EcoDecalk",'DLSC500','500 ml',
-    'A specialist descaling solution that helps remove limescale deposits from everyday use.',
-    ['Helps remove limescale','Designed for De\'Longhi coffee machines','500 ml bottle'],
-    "De'Longhi Magnifica S ECAM22.110, subject to the manufacturer's instructions."),
-  item('delonghi-water-filter-dlsc002','water-filters',"De'Longhi","De'Longhi Water Filter",'DLSC002','1 filter',
-    'Designed for compatible automatic coffee machines, this filter helps reduce unwanted substances in the water used to prepare your coffee.',
-    ['Designed for compatible De\'Longhi machines','Supports water filtration','Replacement filter'],
-    'Exact model compatibility to be confirmed before purchase.'),
-  item('sage-claroswiss-filter-bes008','water-filters','Sage','Sage ClaroSwiss Water Filter','SES008WHT0NEU1','1 filter',
-    'Maintain your machine\'s water filtration system. Designed for compatible Sage machines.',
-    ['Genuine Sage ClaroSwiss filter','Supports water filtration','Check your machine batch before purchase'],
-    'Sage Barista Express SES875, eligible batches only.'),
+ {
+  "slug": "sage-cleaning-tablets-bec250uk",
+  "category": "cleaning-tablets",
+  "brand": "Sage",
+  "name": "Espresso Cleaning Tablets",
+  "sku": "BEC250UK",
+  "pack": 8,
+  "text": "Removes coffee oils and residue.",
+  "info": "https://www.sageappliances.com/en-gb/product/bec250uk",
+  "price": null,
+  "image": null,
+  "use": null,
+  "availability": "pending",
+  "affiliateUrl": null
+ },
+ {
+  "slug": "sage-descaler",
+  "category": "descaling",
+  "brand": "Sage",
+  "name": "Machine Descaler",
+  "sku": "SCC101NEU0ZEU1",
+  "pack": null,
+  "text": "Removes limescale. Check your model before use.",
+  "info": "https://www.sageappliances.com/en-gb/product/scc101neu0zeu1",
+  "price": null,
+  "image": null,
+  "use": null,
+  "availability": "pending",
+  "affiliateUrl": null
+ },
+ {
+  "slug": "sage-claroswiss-filter",
+  "category": "water-filters",
+  "brand": "Sage",
+  "name": "ClaroSwiss Water Filter",
+  "sku": "SES008WHT0NEU1",
+  "pack": null,
+  "text": "Fit depends on your machine’s production batch. Check before buying.",
+  "info": "https://www.sageappliances.com/en-gb/product/ses008wht0neu1",
+  "price": null,
+  "image": null,
+  "use": null,
+  "availability": "pending",
+  "affiliateUrl": null
+ },
+ {
+  "slug": "delonghi-ecodecalk-dlsc500",
+  "category": "descaling",
+  "brand": "De'Longhi",
+  "name": "EcoDecalk Descaler 500 ml",
+  "sku": "DLSC500",
+  "pack": 5,
+  "text": "Descaler for De’Longhi coffee machines. Check your manual.",
+  "info": "https://www.delonghi.com/en-gb/p/descalers-and-water-filters-decalk-care--500-ml--bottle-with-5-doses/DLSC500.html",
+  "price": null,
+  "image": null,
+  "use": null,
+  "availability": "pending",
+  "affiliateUrl": null
+ },
+ {
+  "slug": "delonghi-water-filter-dlsc002",
+  "category": "water-filters",
+  "brand": "De'Longhi",
+  "name": "Water Filter",
+  "sku": "DLSC002",
+  "pack": null,
+  "text": "For De’Longhi automatic machines. Check your model takes it.",
+  "info": "https://www.delonghi.com/en-gb/p/descalers-and-water-filters-water-filter--softener-and-purifier/DLSC002.html",
+  "price": null,
+  "image": null,
+  "use": null,
+  "availability": "pending",
+  "affiliateUrl": null
+ }
 ];
-
-// Checked against Sage's UK product pages.
-[['sage-cleaning-tablets-sec250','Sage UK page for BEC250UK'],['sage-descaler-scc101','Sage UK page for SCC101']].forEach(([slug,source])=>
-  MATCHES['Sage|Barista Express|BES875 / SES875'].products.push({slug,status:'verified',source,checked:'1 January 2027'}));
 
 export const modelsFor=(slug)=>Object.entries(MATCHES).filter(([,m])=>m.products?.some((p)=>p.slug===slug&&p.status==='verified')).map(([k])=>k.split('|').join(' '));
 
@@ -98,7 +149,7 @@ export const modelsFor=(slug)=>Object.entries(MATCHES).filter(([,m])=>m.products
 const SOURCE_URLS={[SM]:SAGE.url,[DM]:DL.url};
 Object.values(MATCHES).forEach((m)=>m.routine?.forEach((r)=>{r.sourceUrl=SOURCE_URLS[r.source]}));
 
-export const AFFILIATE_DISCLOSURE="Some links on BrewCare are affiliate links. If you purchase through these links, we may earn a commission at no additional cost to you.";
+export const AFFILIATE_DISCLOSURE='Ad — We earn commission on qualifying purchases through these links.';
 
 // Topic photos from Unsplash (Unsplash License). They illustrate the subject, not a specific product or model.
 const photo=(id)=>`https://images.unsplash.com/photo-${id}?fm=jpg&q=70&w=900&auto=format&fit=crop`;
@@ -110,3 +161,14 @@ const ARTICLE_PHOTOS={
   'why-is-my-coffee-bitter':[photo('1777558578066-44266564ee65'),'Espresso pouring into a small glass'],
 };
 ARTICLES.forEach((a)=>{[a.image,a.alt]=ARTICLE_PHOTOS[a.slug]||[]});
+
+// Product and machine images: used on the owner’s confirmation that Ventori allows it.
+const IMAGES={
+ "sage-cleaning-tablets-bec250uk": "https://product-image.hbh-woolacotts.co.uk/JFnvX5qTWKkM4PW82f_ZzRk0-QI%3D/fit-in/500x500/filters%3Afill%28transparent%29/BEC250UK-1.jpg",
+ "sage-descaler": "https://assets-dam.foodthinkers.com/ZKCA55LU/at/kmc3rtcxjz79r97m6n77b9c9/SCC101_NEU_EMEA_Product_Front_View_01_RGB_v4.png?format=png&width=600",
+ "sage-claroswiss-filter": "https://assets.breville.com/cdn-cgi/image/width%3D333%2Cformat%3Dauto%2Cquality%3D75/BES008WHT0NUC1/pdp1.png?pdp=",
+ "delonghi-ecodecalk-dlsc500": "https://dam.delonghi.com/902x902/assets/383283",
+ "delonghi-water-filter-dlsc002": "https://dam.delonghi.com/902x902/assets/380819"
+};
+PRODUCT_ITEMS.forEach((p)=>{p.image=IMAGES[p.slug]??null});
+export const MACHINE_IMAGES={"Sage|Barista Express":"https://assets.sageappliances.com/cdn-cgi/image/width%3D333%2Cformat%3Dauto%2Cquality%3D75/BES875/SES875BSS2EEU1A/pdp.png?pdp=","De'Longhi|Magnifica S":"https://dam.delonghi.com/902x902/assets/223655"};
