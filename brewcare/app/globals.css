@@ -12,3 +12,4 @@ input,select,textarea{font:inherit;padding:.85rem;border-radius:14px;border:1px 
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
 .logo{display:inline-flex;align-items:center;gap:.55rem}.logo::before{content:'';width:34px;height:34px;background:url('/logo.svg') center/contain no-repeat}
 .art{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:16px;margin-bottom:1rem}
+img.art:not(.shot){object-fit:cover;aspect-ratio:4/3}
