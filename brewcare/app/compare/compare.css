@@ -1,0 +1,13 @@
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem;max-width:620px;padding:.35rem;margin:1rem 0 1.5rem;background:#eadfce;border-radius:99px}
+.tabs button{border:0;background:none;color:inherit;font:inherit;font-weight:600;border-radius:99px;padding:.75rem .5rem;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--brown);color:var(--cream)}
+.warn{border-left:3px solid var(--copper);padding-left:1rem;margin-top:1rem}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),420px));gap:1.5rem;margin-top:2rem}
+.cmp article{display:flex;flex-direction:column}
+.cmp .art{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:16px;margin-bottom:1rem}
+.cmp dl{margin:1rem 0}
+.cmp dt{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:#8a5433;margin-top:.8rem}
+.cmp dd{margin:0}
+.cmp .btn{margin-top:auto;align-self:flex-start}
+.kicker{color:#8a5433;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;font-weight:600}
+@media (max-width:520px){.tabs{border-radius:18px}.tabs button{font-size:.85rem;border-radius:14px}}
