@@ -18,6 +18,7 @@ export default function Finder(){
   const found=(entry?.products||[]).filter((m)=>m.status==='verified').map((m)=>({...m,item:PRODUCT_ITEMS.find((x)=>x.slug===m.slug)})).filter((m)=>m.item);
   const needsVariant=base?.variants&&!variant;
   const machineImage=model?(MACHINE_IMAGES[`${brand}|${model}`]||MACHINE_IMAGE_FALLBACKS[brand]):null;
+  const machineCaption=model?(MACHINE_IMAGE_CAPTIONS[`${brand}|${model}`]||`${brand} reference photo. Exact model appearance may vary.`):'';
   const hasVerifiedProducts=found.length>0;
   return(<section className="page">
     <h2>Find your machine</h2>
@@ -39,8 +40,8 @@ export default function Finder(){
       <section className="machine-profile" aria-label={`${brand} ${model} machine profile`}>
         <div className="machine-photo">
           {machineImage ? <>
-            <img src={machineImage} alt={`${brand} coffee machine reference`} loading="eager" decoding="async" onError={(e)=>{e.currentTarget.style.display='none';e.currentTarget.parentElement.classList.add('image-failed')}} />
-            <span className="photo-caption">{MACHINE_IMAGE_CAPTIONS[brand]||'Reference image. Exact model appearance may vary.'}</span>
+            <img src={machineImage} alt={`${brand} ${model} machine reference`} loading="eager" decoding="async" referrerPolicy="no-referrer" onError={(e)=>{const img=e.currentTarget;const fallback=MACHINE_IMAGE_FALLBACKS[brand];if(fallback&&img.src!==fallback){img.src=fallback;return;}img.style.display='none';img.parentElement.classList.add('image-failed');}} />
+            <span className="photo-caption">{machineCaption}</span>
           </> : <div className="machine-photo-empty"><span>{brand}</span><small>Machine image coming soon</small></div>}
         </div>
         <div className="machine-copy">

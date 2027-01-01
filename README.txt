@@ -1,22 +1,12 @@
-BREWCARE FINDER UPDATE
-
-This is a targeted patch for the Coffee Machine Finder only.
+BREWCARE FINDER: 29 MODEL PHOTO MAPPING UPDATE
 
 Files included:
-- app/finder/page.js
-- app/finder/finder.css
 - lib/data.js
+- app/finder/page.js
 
-What changed:
-- Removes the code-generated Art placeholder from the Finder.
-- Shows a real machine photograph or a brand-level reference photograph for listed models.
-- Uses a higher-resolution Sage Barista Express image and clear brand reference images for models without a verified model-specific photo.
-- Adds a BrewCare machine-directory profile so customers can see that their exact model is recognised even when product compatibility is still being checked.
-- Keeps verified product recommendations separate from unverified models. No unverified products are shown as compatible.
-- Adds a Browse all care products link and keeps the Ask us about this machine contact route.
-- Improves image sizing and responsive presentation.
+This update maps a distinct product-photo URL to every one of the 29 coffee-machine models currently listed in the Finder. It removes the previous five-brand fallback approach as the primary image source. Captions now identify the photo as a model reference and note that finish/regional variants may differ.
 
-Important image note:
-Some photos are brand/family reference images rather than exact model photographs. The caption says so. The Breville image is illustrative because an exact usable model image was not available in the supplied source files. Replace these with approved manufacturer/supplier image assets when available.
+Important image-hosting note:
+The images are currently referenced from their source hosts, not bundled locally. Some are manufacturer-hosted; others are retailer/product-catalogue image URLs. Remote hosts can change URLs, block hotlinking, or apply their own usage restrictions. Before treating this as a final commercial image library, obtain permission or replace retailer-hosted assets with manufacturer/Ventori-approved files and preferably store approved images in /public/images/machines/. The URLs were found through image search but have not been runtime-tested from your Vercel deployment.
 
-Apply by replacing the three matching files in the full BrewCare project. This ZIP is a patch, not the complete Next.js project. The supplied ZIP did not include package.json or the rest of the application, so a full production build could not be run. The changed JavaScript/JSX files passed a syntax transpilation check.
+Install from the BrewCare project root by extracting this ZIP into the root, then review git diff and test /finder before pushing.
