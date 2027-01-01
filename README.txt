@@ -1,7 +1,12 @@
-BREWCARE FINDER IMAGE FALLBACK PATCH
+BREWCARE FINDER IMAGE SOURCE UPDATE
 
-This patch uses the existing 29 model-specific photo URLs first. If a model-specific host fails, the Finder now tries a real product-range photo for that brand, then the existing generic machine photo. It no longer jumps straight to the same generic photo for every failed model URL.
+This patch updates several model image URLs to direct image assets returned by image search for the named model. It retains the existing 29-model catalogue and fallback sequence.
 
-Brand fallback photos are explicitly labelled representative. They are not claimed to be the exact selected model. The patch includes app/finder/page.js, app/finder/finder.css, and lib/data.js.
+Important verification status:
+- The current runtime has no DNS/network access, so remote image bytes and HTTP content-types could not be downloaded or checked here.
+- The replacement URLs are direct image-file URLs, not product-page URLs, based on the image-search results. They still need a live browser check after deployment.
+- Image discovery through Pinterest or search does not grant commercial reuse rights. Confirm permission/licensing with the original publisher before using any retailer/third-party image in production.
+- Brand/generic fallbacks are explicitly described as representative, not exact model photographs.
 
-Extract at the project root. This runtime cannot access external image hosts, so the remote image URLs cannot be live-validated here. For guaranteed local image delivery, approved image files must be downloaded from manufacturer/Ventori sources and placed in public/images/machines/.
+Files: app/finder/page.js, app/finder/finder.css, lib/data.js.
+Extract at the project root.
