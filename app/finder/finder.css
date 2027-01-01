@@ -30,5 +30,5 @@
 .machine-photo{position:relative;flex-direction:column;gap:.65rem}
 .machine-photo img{flex:1;min-height:0}
 .photo-caption{font-size:.72rem;color:#88796e;text-align:center}
-.machine-photo.image-failed{background:linear-gradient(145deg,#f8f2e9,#eee3d5)}
-.machine-photo.image-failed:after{content:'Machine image is being updated';color:#715943;font-size:.9rem}
+.machine-photo.image-failed{background:#fff;min-height:280px}
+.machine-photo.image-failed:after{content:'A machine photo is being sourced';color:#715943;font-size:.9rem;padding:1rem;text-align:center}

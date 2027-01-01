@@ -3,7 +3,7 @@ import Link from 'next/link';
 import {useState} from 'react';
 import './finder.css';
 import {Reveal} from '../ui';
-import {MACHINES,MATCHES,PRODUCT_ITEMS,MACHINE_IMAGES,MACHINE_IMAGE_CAPTIONS,PHOTOS} from '../../lib/data';
+import {MACHINES,MATCHES,PRODUCT_ITEMS,MACHINE_IMAGES,MACHINE_IMAGE_CAPTIONS,MACHINE_BRAND_IMAGES,PHOTOS} from '../../lib/data';
 
 export default function Finder(){
   const [brand,setBrand]=useState('');
@@ -40,7 +40,7 @@ export default function Finder(){
       <section className="machine-profile" aria-label={`${brand} ${model} machine profile`}>
         <div className="machine-photo">
           {machineImage ? <>
-            <img src={machineImage} alt={`${brand} ${model} coffee machine`} loading="eager" decoding="async" onError={(e)=>{const img=e.currentTarget;if(!img.dataset.fallbackUsed){img.dataset.fallbackUsed='true';img.src=PHOTOS.machine;img.alt=`Representative coffee machine photo for ${brand} ${model}`;return;}img.style.display='none';img.parentElement.classList.add('image-failed');}} />
+            <img src={machineImage} alt={`${brand} ${model} coffee machine`} loading="eager" decoding="async" onError={(e)=>{const img=e.currentTarget;const brandFallback=MACHINE_BRAND_IMAGES[brand];if(!img.dataset.brandFallbackUsed&&brandFallback&&img.src!==brandFallback){img.dataset.brandFallbackUsed='true';img.src=brandFallback;img.alt=`Representative ${brand} coffee machine range photo`;img.dataset.photoKind='brand';return;}if(!img.dataset.genericFallbackUsed){img.dataset.genericFallbackUsed='true';img.src=PHOTOS.machine;img.alt=`Representative coffee machine photo for ${brand} ${model}`;img.dataset.photoKind='generic';return;}img.style.display='none';img.parentElement.classList.add('image-failed');}} />
             <span className="photo-caption">{machineCaption}</span>
           </> : <div className="machine-photo-empty"><span>{brand}</span><small>Machine image coming soon</small></div>}
         </div>

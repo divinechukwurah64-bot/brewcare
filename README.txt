@@ -1,9 +1,7 @@
-BREWCARE FINDER IMAGE FIX
+BREWCARE FINDER IMAGE FALLBACK PATCH
 
-Based on the latest 29-machine photo ZIP you said is in production.
+This patch uses the existing 29 model-specific photo URLs first. If a model-specific host fails, the Finder now tries a real product-range photo for that brand, then the existing generic machine photo. It no longer jumps straight to the same generic photo for every failed model URL.
 
-Fixes: the previous ZIP imported MACHINE_IMAGE_FALLBACKS from lib/data.js, but that export did not exist. This can cause a Next.js build failure. The Finder now imports the existing PHOTOS fallback instead. It also removes referrerPolicy=no-referrer, which can cause some image hosts to reject hotlinked images. If a model photo fails, it tries the existing generic coffee-machine photo once rather than silently hiding the image.
+Brand fallback photos are explicitly labelled representative. They are not claimed to be the exact selected model. The patch includes app/finder/page.js, app/finder/finder.css, and lib/data.js.
 
-The 29 model image URLs are retained unchanged. They are still remote URLs, not bundled local files. This patch does not claim that all 29 remote hosts have been independently verified.
-
-Extract into the project root. Review git diff and test /finder before pushing.
+Extract at the project root. This runtime cannot access external image hosts, so the remote image URLs cannot be live-validated here. For guaranteed local image delivery, approved image files must be downloaded from manufacturer/Ventori sources and placed in public/images/machines/.
