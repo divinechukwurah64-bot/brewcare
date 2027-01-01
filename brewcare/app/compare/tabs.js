@@ -31,7 +31,7 @@ export default function Tabs(){
         <dl>
           <dt>Made for</dt><dd>{p.compat??'Check your machine manual'}</dd>
           <dt>Checked by BrewCare</dt><dd>{modelsFor(p.slug).join(', ')||'Not yet checked for a specific model'}</dd>
-          <dt>Pack size</dt><dd>{PACKS[p.sku]??'To be confirmed'}</dd>
+          <dt>Pack size</dt><dd>{PACKS[p.sku]??p.packLabel??'To be confirmed'}</dd>
           {p.price!=null&&<><dt>Price</dt><dd>£{p.price.toFixed(2)}</dd></>}
           {p.price!=null&&p.pack>1&&<><dt>Price per unit</dt><dd>£{(p.price/p.pack).toFixed(2)}</dd></>}
         </dl>

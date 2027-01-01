@@ -12,6 +12,7 @@ export default async function Article({params}){
   const a=ARTICLES.find((x)=>x.slug===slug);
   if(!a)notFound();
   return(<article className="page story">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'Article',headline:a.title,publisher:{'@type':'Organization',name:'BrewCare'}})}}/>
     <p className="kicker">{a.category}</p><h2>{a.title}</h2>
     {a.image&&<img className="thumb wide" src={a.image} alt={a.alt}/>}
     {a.body.map(([h,t])=>(<div className="step" key={h}><h3>{h}</h3><p>{t}</p></div>))}

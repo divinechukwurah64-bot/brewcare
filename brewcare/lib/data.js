@@ -243,3 +243,22 @@ export const BRAND_IMAGES={
   Philips:'https://craftcoffeespot.com/wp-content/uploads/2023/02/020-Philips-espresso-machine-lineup-1024x576.png',
   Gaggia:'https://www.gaggia.com/app/uploads/2024/10/gaggia-vollautomaten-homebarista-1896x2560px.jpg',
 };
+
+// Ventori range. No prices or links until checked against Ventori's feed.
+[['ventori-descaler-tablets','descaling','Ventori Descaler Tablets','24 tablets','Tablets for removing limescale.'],
+ ['ventori-espresso-cleaning-tablets','cleaning-tablets','Ventori Espresso Cleaning Tablets','24 tablets','Tablets for removing coffee oils from espresso machines.'],
+ ['ventori-bean-to-cup-cleaning-tablets','cleaning-tablets','Ventori Bean-to-Cup Cleaning Tablets','24 tablets','Tablets for removing coffee oils from bean-to-cup machines.'],
+ ['ventori-aquaclean-compatible-filters','water-filters','Ventori AquaClean Compatible Filters','Twin pack','Water filters described as AquaClean compatible.'],
+ ['ventori-claroswiss-compatible-filters','water-filters','Ventori Sage ClaroSwiss Compatible Filters','Twin pack','Water filters described as compatible with Sage ClaroSwiss.'],
+].forEach(([slug,category,name,packLabel,text])=>PRODUCT_ITEMS.push({slug,category,brand:'Ventori',name,packLabel,text,sku:'',compat:'To be confirmed from supplier documents.',features:[packLabel],price:null,image:null,affiliateUrl:null,availability:'pending'}));
+
+const more=(slug,category,title,product,body)=>({slug,category,title,product,body,sources:[SAGE],image:photo(category==='Filters'?'1616556425595-93db848a50c7':'1607273177127-47ec33b5be3f'),alt:title});
+ARTICLES.push(
+  more('how-often-to-descale','Descaling','How often should you descale a coffee machine?','descaling',[
+    ['It depends','Water hardness and the machine decide how often. Follow your manual or the machine prompt.'],
+    ['An example','For the Sage Barista Express BES875, Sage gives every 90 days at water hardness level 4 and 60 days at level 6.']]),
+  more('replace-your-water-filter','Filters','How to replace a coffee machine water filter','water-filters',[
+    ['Find the right filter','Use the filter your manual names for your exact model and batch.'],
+    ['Fit it','Prepare and fit it as the manual and pack describe, then note the date.'],
+    ['Keep descaling','A filter slows scale build-up but does not replace descaling.']]),
+);

@@ -1,1 +1,1 @@
-{"name":"brewcare","private":true,"scripts":{"dev":"next dev","build":"next build","start":"next start"},"dependencies":{"next":"^15","react":"^19","react-dom":"^19","framer-motion":"^11"}}
+{"name":"brewcare","private":true,"scripts":{"dev":"next dev","build":"next build","start":"next start"},"dependencies":{"@vercel/analytics":"^1","next":"^15","react":"^19","react-dom":"^19","framer-motion":"^11"}}
