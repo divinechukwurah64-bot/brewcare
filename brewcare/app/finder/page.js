@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import {useState} from 'react';
+import './finder.css';
 import {Reveal} from '../ui';
 import Art from '../art';
 import {MACHINES,MATCHES,PRODUCT_ITEMS,MACHINE_IMAGES} from '../../lib/data';
@@ -9,6 +10,7 @@ export default function Finder(){
   const [brand,setBrand]=useState('');
   const [query,setQuery]=useState('');
   const [variant,setVariant]=useState('');
+  const [open,setOpen]=useState(false);
   const models=MACHINES[brand]||[];
   const typed=query.trim();
   const model=models.find((m)=>m.toLowerCase()===typed.toLowerCase());
@@ -20,8 +22,13 @@ export default function Finder(){
     <h2>Find your machine</h2>
     <div className="row">{Object.keys(MACHINES).map((b)=>(<button key={b} className={brand===b?'btn fill':'btn'} aria-pressed={brand===b} onClick={()=>{setBrand(b);setQuery('');setVariant('')}}>{b}</button>))}</div>
     <div className="row">
-      <input list="models" value={query} disabled={!brand} style={{width:'min(100%,420px)'}} aria-label="Coffee machine model" placeholder="Enter your coffee machine model…" onChange={(e)=>{setQuery(e.target.value);setVariant('')}}/>
-      <datalist id="models">{models.map((m)=><option key={m} value={m}/>)}</datalist>
+      <div className="combo" onBlur={(e)=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)}}>
+        <input role="combobox" aria-expanded={open&&!!brand} aria-controls="models" aria-label="Coffee machine model" autoComplete="off" value={query} disabled={!brand} placeholder="Enter your coffee machine model…" onFocus={()=>setOpen(true)} onClick={()=>setOpen(true)} onKeyDown={(e)=>{if(e.key==='Escape')setOpen(false)}} onChange={(e)=>{setQuery(e.target.value);setVariant('');setOpen(true)}}/>
+        {open&&brand&&(<ul id="models" role="listbox">
+          {models.filter((m)=>model||m.toLowerCase().includes(typed.toLowerCase())).map((m)=>(<li key={m} role="option" aria-selected={m===model}><button type="button" onClick={()=>{setQuery(m);setVariant('');setOpen(false)}}>{m}</button></li>))}
+          <li className="hint">Not listed? Type your model.</li>
+        </ul>)}
+      </div>
       {base?.variants&&(<select value={variant} aria-label="Model variant" onChange={(e)=>setVariant(e.target.value)}><option value="">Choose your variant</option>{base.variants.map((v)=><option key={v}>{v}</option>)}</select>)}
     </div>
     {!brand&&<p className="row">Choose a brand to start.</p>}

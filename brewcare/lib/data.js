@@ -196,3 +196,13 @@ PRODUCT_ITEMS.forEach((p)=>Object.assign(p,COPY[p.sku]));
 // SCC101 lists the BES875 on Sage's UK product page.
 const barista=MATCHES['Sage|Barista Express|BES875 / SES875'].products;
 if(!barista.some((p)=>p.slug==='sage-descaler'))barista.push({slug:'sage-descaler',status:'verified',source:'Sage product page, Works With list',checked:'1 January 2027'});
+
+// Extra models customers can select. Listing a model does not mean any product is verified for it.
+const MORE_MODELS={
+  Sage:['Bambino','Barista Pro','Barista Touch','Barista Express Impress','Duo-Temp Pro','Dual Boiler','Oracle Touch'],
+  "De'Longhi":['Magnifica Evo','Dinamica','Eletta Explore','La Specialista Arte'],
+  Philips:['1200 Series','4300 Series','5400 Series'],
+  Gaggia:['Anima','Cadorna','Brera'],
+  Breville:['Barista Max+','Barista Mini'],
+};
+Object.entries(MORE_MODELS).forEach(([brand,list])=>{MACHINES[brand]=[...new Set([...(MACHINES[brand]??[]),...list])]});

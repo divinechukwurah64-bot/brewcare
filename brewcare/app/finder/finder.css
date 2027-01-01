@@ -1,0 +1,6 @@
+.combo{position:relative;width:min(100%,420px)}
+.combo input{width:100%}
+.combo ul{position:absolute;z-index:15;top:calc(100% + 8px);left:0;right:0;max-height:280px;overflow:auto;list-style:none;margin:0;padding:.4rem;background:#fffaf2;border:1px solid #30231f22;border-radius:18px;box-shadow:0 24px 40px -20px #30231f66}
+.combo li button{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:.75rem 1rem;border-radius:12px;cursor:pointer}
+.combo li button:hover,.combo li button:focus-visible,.combo li[aria-selected=true] button{background:#eadfce}
+.combo .hint{padding:.5rem 1rem;font-size:.85rem;color:#8a5433}
