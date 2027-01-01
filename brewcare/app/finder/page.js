@@ -32,11 +32,11 @@ export default function Finder(){
       {base?.variants&&(<select value={variant} aria-label="Model variant" onChange={(e)=>setVariant(e.target.value)}><option value="">Choose your variant</option>{base.variants.map((v)=><option key={v}>{v}</option>)}</select>)}
     </div>
     {!brand&&<p className="row">Choose a brand to start.</p>}
-    {brand&&!model&&BRAND_IMAGES[brand]&&<div className="machine"><Art src={BRAND_IMAGES[brand]} label={`${brand} coffee machines`}/></div>}
+    {brand&&!model&&BRAND_IMAGES[brand]&&<div className="machine"><Art src={BRAND_IMAGES[brand]} label={`${brand} coffee machines`}/><div><p>{brand}</p><h3>Choose your model</h3><span>Pick or type your model to see its care information.</span></div></div>}
     <div aria-live="polite">
     {brand&&typed&&!model&&<p className="row" role="status">We could not match that model. Check the label on your machine or <Link href="/contact"><u>contact us</u></Link>.</p>}
     {model&&!needsVariant&&(<Reveal key={`${model}${variant}`}>
-      <div className="machine"><Art src={MACHINE_IMAGES[`${brand}|${model}`]} kind="machine" label={`${brand} ${model}`}/></div>
+      <div className="machine"><Art src={MACHINE_IMAGES[`${brand}|${model}`]} kind="machine" label={`${brand} ${model}`}/><div><p>{brand}</p><h3>{model}</h3><span>Your care routine and recommendations are below.</span></div></div>
       <h2 style={{marginTop:'3rem'}}>Recommended care products</h2>
       {found.length?(<div className="grid">{found.map((m)=>(<article key={m.slug}><h3>{m.item.name}</h3><p>Checked {m.checked}. Source: {m.source}</p><div className="row">{m.item.affiliateUrl&&<a className="btn fill" href={m.item.affiliateUrl} target="_blank" rel="sponsored nofollow noopener noreferrer">Buy at Ventori</a>}<Link className="btn" href={`/shop/${m.slug}`}>View Product</Link></div></article>))}</div>)
       :(<><p>{entry?"Product recommendations for this machine are currently being reviewed. We're checking manufacturer guidance and product compatibility before making recommendations.":'We have no verified products for this model yet.'}</p><div className="row"><Link className="btn fill" href="/shop">Browse all care products</Link><Link className="btn" href="/contact">Ask us about your machine</Link></div></>)}

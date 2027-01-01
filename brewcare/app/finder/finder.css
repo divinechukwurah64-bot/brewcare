@@ -7,3 +7,9 @@
 .machine{max-width:420px;margin:2.5rem 0;padding:1.25rem;background:#fff;border-radius:24px}
 .machine .art.shot{width:100%;aspect-ratio:1;object-fit:contain;margin:0}
 .machine .nameplate{margin:0;border:0;background:none}
+.machine{display:grid;grid-template-columns:minmax(0,360px) 1fr;align-items:center;gap:3rem;max-width:none;margin:2.5rem 0;padding:1.25rem;background:var(--brown);color:var(--cream);border-radius:28px}
+.machine>:first-child{background:#fff;color:var(--brown);border-radius:18px;padding:1rem}
+.machine .art.shot{aspect-ratio:4/3}
+.machine p{color:var(--copper);text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:600}
+.machine h3{font-size:clamp(1.8rem,4.5vw,3.5rem);line-height:1.1;font-weight:500;margin:.4rem 0 .8rem}
+@media (max-width:760px){.machine{grid-template-columns:1fr;gap:1.25rem;padding:1rem 1rem 1.5rem}}
