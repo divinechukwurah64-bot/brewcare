@@ -3,7 +3,7 @@ import Link from 'next/link';
 import {useState} from 'react';
 import './finder.css';
 import {Reveal} from '../ui';
-import {MACHINES,MATCHES,PRODUCT_ITEMS,MACHINE_IMAGES,MACHINE_IMAGE_FALLBACKS,MACHINE_IMAGE_CAPTIONS} from '../../lib/data';
+import {MACHINES,MATCHES,PRODUCT_ITEMS,MACHINE_IMAGES,MACHINE_IMAGE_CAPTIONS,PHOTOS} from '../../lib/data';
 
 export default function Finder(){
   const [brand,setBrand]=useState('');
@@ -17,7 +17,7 @@ export default function Finder(){
   const entry=base?.variants?MATCHES[`${brand}|${model}|${variant}`]:base;
   const found=(entry?.products||[]).filter((m)=>m.status==='verified').map((m)=>({...m,item:PRODUCT_ITEMS.find((x)=>x.slug===m.slug)})).filter((m)=>m.item);
   const needsVariant=base?.variants&&!variant;
-  const machineImage=model?(MACHINE_IMAGES[`${brand}|${model}`]||MACHINE_IMAGE_FALLBACKS[brand]):null;
+  const machineImage=model?MACHINE_IMAGES[`${brand}|${model}`]:null;
   const machineCaption=model?(MACHINE_IMAGE_CAPTIONS[`${brand}|${model}`]||`${brand} reference photo. Exact model appearance may vary.`):'';
   const hasVerifiedProducts=found.length>0;
   return(<section className="page">
@@ -40,7 +40,7 @@ export default function Finder(){
       <section className="machine-profile" aria-label={`${brand} ${model} machine profile`}>
         <div className="machine-photo">
           {machineImage ? <>
-            <img src={machineImage} alt={`${brand} ${model} machine reference`} loading="eager" decoding="async" referrerPolicy="no-referrer" onError={(e)=>{const img=e.currentTarget;const fallback=MACHINE_IMAGE_FALLBACKS[brand];if(fallback&&img.src!==fallback){img.src=fallback;return;}img.style.display='none';img.parentElement.classList.add('image-failed');}} />
+            <img src={machineImage} alt={`${brand} ${model} coffee machine`} loading="eager" decoding="async" onError={(e)=>{const img=e.currentTarget;if(!img.dataset.fallbackUsed){img.dataset.fallbackUsed='true';img.src=PHOTOS.machine;img.alt=`Representative coffee machine photo for ${brand} ${model}`;return;}img.style.display='none';img.parentElement.classList.add('image-failed');}} />
             <span className="photo-caption">{machineCaption}</span>
           </> : <div className="machine-photo-empty"><span>{brand}</span><small>Machine image coming soon</small></div>}
         </div>
