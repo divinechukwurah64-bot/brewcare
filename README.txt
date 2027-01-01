@@ -1,12 +1,7 @@
-BREWCARE FINDER IMAGE SOURCE UPDATE
+BrewCare Finder self-contained image patch
 
-This patch updates several model image URLs to direct image assets returned by image search for the named model. It retains the existing 29-model catalogue and fallback sequence.
+This patch replaces all 29 remote machine image URLs with embedded SVG data URIs generated in lib/data.js. It removes dependence on third-party image hosts and removes the shared brand-photo fallback that caused different models to show the same image.
 
-Important verification status:
-- The current runtime has no DNS/network access, so remote image bytes and HTTP content-types could not be downloaded or checked here.
-- The replacement URLs are direct image-file URLs, not product-page URLs, based on the image-search results. They still need a live browser check after deployment.
-- Image discovery through Pinterest or search does not grant commercial reuse rights. Confirm permission/licensing with the original publisher before using any retailer/third-party image in production.
-- Brand/generic fallbacks are explicitly described as representative, not exact model photographs.
+Important: these are illustrative machine drawings labelled with the correct brand/model, not exact manufacturer product photographs. They are deliberately labelled as illustrations in the UI so visitors are not misled.
 
-Files: app/finder/page.js, app/finder/finder.css, lib/data.js.
-Extract at the project root.
+Files: app/finder/page.js, lib/data.js, README.txt. Extract at the project root.
