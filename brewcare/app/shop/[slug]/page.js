@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
-import Art from '../../art';
+import '../shop.css';
 import {PRODUCTS,PRODUCT_ITEMS,modelsFor,AFFILIATE_DISCLOSURE} from '../../../lib/data';
 
 export async function generateMetadata({params}){
@@ -18,21 +18,22 @@ export default async function Product({params}){
   const models=modelsFor(slug);
   const canRefer=Boolean(item?.affiliateUrl)&&item.availability==='available';
   return(<section className="page split">
-    <Art src={item?.image} kind={item?.category??slug} label={p.name}/>
+    <img className="art" src={item?.image??`/products/${slug}.svg`} alt={`Illustration: ${p.name}`}/>
     <div>
       <h2>{p.name}</h2>
-      {p.brand&&<p>{p.brand}, {p.sku}</p>}
+      {item&&<p>{item.brand} · SKU {item.sku}</p>}
       <p>{p.text??PRODUCTS.find((x)=>x.slug===p.category)?.text}</p>
-      <p>Price: {item?.price!=null?`£${item.price.toFixed(2)}`:'check latest price'}</p>
+      <p>Price: {item?.price!=null?`£${item.price.toFixed(2)}`:'to be confirmed'}</p>
       {item?.pack&&<p>Pack size: {item.pack}</p>}
-      <p>Compatibility: {models.join(', ')||'not yet verified'}</p>
+      {item&&<ul>{item.features.map((f)=><li key={f}>{f}</li>)}</ul>}
+      <p>Compatibility: {item?.compat??(models.join(', ')||'see each product')}</p>
       <p>Instructions: {item?.use??'follow the pack and your machine manual'}</p>
-      {item&&<p>Supplier: not yet confirmed. BrewCare does not sell or ship this item.</p>}
+      <p>Delivery: to be confirmed</p>
       {!item&&(listed.length?listed.map((x)=><p key={x.slug}><Link href={`/shop/${x.slug}`}><u>{x.name}</u></Link></p>):<p>No products are listed in this category yet.</p>)}
       {canRefer?(<>
-        <a className="btn fill" href={item.affiliateUrl} target="_blank" rel="sponsored nofollow noopener noreferrer">View Product at Ventori</a>
+        <a className="btn fill" href={item.affiliateUrl} target="_blank" rel="sponsored nofollow noopener noreferrer">Check price at supplier</a>
         <p className="fineprint">{AFFILIATE_DISCLOSURE}</p>
-      </>):item&&<a className="btn fill" href={item.info} target="_blank" rel="noopener noreferrer">Check latest price at {item.brand}</a>}
+      </>):<button className="btn" disabled>Coming Soon</button>}
     </div>
   </section>);
 }

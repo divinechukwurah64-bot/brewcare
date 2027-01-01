@@ -9,12 +9,10 @@ const columns=()=>PRODUCT_ITEMS.length
   :COMPARE.map((c)=>({...c,name:PRODUCTS.find((p)=>p.slug===c.slug).name}));
 
 const ROWS=[
-  ['Brand',(c)=>c.brand],
-  ['Product type',(c)=>PRODUCTS.find((p)=>p.slug===c.category)?.name],
-  ['Key difference',(c)=>c.text],
+  ['Availability',(c)=>c.sku?'Coming Soon':'No products listed yet'],
   ['Purpose',(c)=>c.purpose??'General upkeep'],
   ['Not a substitute',(c)=>c.notFor??'Cleaning or descaling products'],
-  ['Compatible models',(c)=>modelsFor(c.slug).join(', ')||'Check your manual before buying'],
+  ['Compatible models',(c)=>modelsFor(c.slug).join(', ')||'None verified yet'],
   ['Pack size',(c)=>c.pack??'To be confirmed'],
   ['Price',(c)=>c.price!=null?`£${c.price.toFixed(2)}`:'To be confirmed'],
   ['Price per unit',(c)=>c.pack&&c.price!=null?`£${(c.price/c.pack).toFixed(2)}`:'To be confirmed'],

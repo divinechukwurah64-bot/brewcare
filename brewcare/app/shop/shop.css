@@ -1,0 +1,3 @@
+.art{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;margin-bottom:1rem}
+.items{display:flex;flex-direction:column;gap:.4rem}
+.items .btn{align-self:flex-start}
