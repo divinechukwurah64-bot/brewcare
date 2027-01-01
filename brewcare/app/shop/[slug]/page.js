@@ -25,14 +25,15 @@ export default async function Product({params}){
       <p>{p.text??PRODUCTS.find((x)=>x.slug===p.category)?.text}</p>
       <p>Price: {item?.price!=null?`£${item.price.toFixed(2)}`:'check latest price'}</p>
       {item?.pack&&<p>Pack size: {item.pack}</p>}
-      <p>Compatibility: {models.join(', ')||'not yet verified'}</p>
+      {item?.features&&<ul>{item.features.map((f)=><li key={f}>{f}</li>)}</ul>}
+      <p>Compatibility: {item?.compat??(models.join(', ')||'not yet verified')}</p>
       <p>Instructions: {item?.use??'follow the pack and your machine manual'}</p>
       {item&&<p>Supplier: not yet confirmed. BrewCare does not sell or ship this item.</p>}
       {!item&&(listed.length?listed.map((x)=><p key={x.slug}><Link href={`/shop/${x.slug}`}><u>{x.name}</u></Link></p>):<p>No products are listed in this category yet.</p>)}
       {canRefer?(<>
         <a className="btn fill" href={item.affiliateUrl} target="_blank" rel="sponsored nofollow noopener noreferrer">View Product at Ventori</a>
         <p className="fineprint">{AFFILIATE_DISCLOSURE}</p>
-      </>):item&&<a className="btn fill" href={item.info} target="_blank" rel="noopener noreferrer">Check latest price at {item.brand}</a>}
+      </>):item&&<button className="btn" disabled>Coming Soon</button>}
     </div>
   </section>);
 }

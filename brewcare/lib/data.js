@@ -172,3 +172,27 @@ const IMAGES={
 };
 PRODUCT_ITEMS.forEach((p)=>{p.image=IMAGES[p.slug]??null});
 export const MACHINE_IMAGES={"Sage|Barista Express":"https://assets.sageappliances.com/cdn-cgi/image/width%3D333%2Cformat%3Dauto%2Cquality%3D75/BES875/SES875BSS2EEU1A/pdp.png?pdp=","De'Longhi|Magnifica S":"https://dam.delonghi.com/902x902/assets/223655"};
+
+// Client shop copy, applied by SKU so photos and other fields stay untouched.
+const COPY={
+  BEC250UK:{text:"Designed to remove coffee oils and residue from the machine's cleaning system, helping maintain cleanliness and support consistent coffee quality.",
+    features:['Helps remove coffee oils and residue','Designed for supported Sage cleaning cycles','Pack of 8 tablets'],
+    compat:'Sage Barista Express BES875, Barista Touch BES880, Duo-Temp Pro BES810, Barista Pro BES878 and Dual Boiler BES920.'},
+  SCC101NEU0ZEU1:{pack:6,text:'Limescale can build up inside your machine over time. This descaler helps remove deposits and support long-term maintenance of compatible Sage machines.',
+    features:['Helps remove limescale deposits','Six-sachet pack','Supports routine maintenance'],
+    compat:'Sage Barista Express BES875, Barista Touch BES880, Dual Boiler BES920 and Duo-Temp Pro BES810.'},
+  DLSC500:{text:'A specialist descaling solution that helps remove limescale deposits from everyday use.',
+    features:['Helps remove limescale',"Designed for De'Longhi coffee machines",'500 ml bottle'],
+    compat:"De'Longhi Magnifica S ECAM22.110, subject to the manufacturer's instructions."},
+  DLSC002:{text:'Designed for compatible automatic coffee machines, this filter helps reduce unwanted substances in the water used for your coffee.',
+    features:["Designed for compatible De'Longhi machines",'Supports water filtration','Replacement filter'],
+    compat:'Exact model compatibility to be confirmed before purchase.'},
+  SES008WHT0NEU1:{text:"Maintain your machine's water filtration system. Designed for compatible Sage machines.",
+    features:['Genuine Sage ClaroSwiss filter','Supports water filtration','Check your machine batch before purchase'],
+    compat:'Sage Barista Express SES875, eligible batches only.'},
+};
+PRODUCT_ITEMS.forEach((p)=>Object.assign(p,COPY[p.sku]));
+
+// SCC101 lists the BES875 on Sage's UK product page.
+const barista=MATCHES['Sage|Barista Express|BES875 / SES875'].products;
+if(!barista.some((p)=>p.slug==='sage-descaler'))barista.push({slug:'sage-descaler',status:'verified',source:'Sage product page, Works With list',checked:'1 January 2027'});
