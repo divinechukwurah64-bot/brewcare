@@ -21,7 +21,7 @@ export default async function Product({params}){
     <Art src={item?.image} kind={item?.category??slug} label={p.name}/>
     <div>
       <h2>{p.name}</h2>
-      {p.brand&&<p>{p.brand}, {p.sku}</p>}
+      {p.brand&&<p>{[p.brand,p.sku].filter(Boolean).join(", ")}</p>}
       <p>{p.text??PRODUCTS.find((x)=>x.slug===p.category)?.text}</p>
       <p>Price: {item?.price!=null?`£${item.price.toFixed(2)}`:'check latest price'}</p>
       {item?.pack&&<p>Pack size: {item.pack}</p>}

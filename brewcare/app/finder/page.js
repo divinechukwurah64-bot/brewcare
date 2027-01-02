@@ -24,7 +24,7 @@ export default function Finder(){
     <div className="row">
       <div className="combo" onBlur={(e)=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)}}>
         <input role="combobox" aria-expanded={open&&!!brand} aria-controls="models" aria-label="Coffee machine model" autoComplete="off" value={query} disabled={!brand} placeholder="Enter your coffee machine model…" onFocus={()=>setOpen(true)} onClick={()=>setOpen(true)} onKeyDown={(e)=>{if(e.key==='Escape')setOpen(false)}} onChange={(e)=>{setQuery(e.target.value);setVariant('');setOpen(true)}}/>
-        {open&&brand&&(<ul id="models" role="listbox">
+        {open&&brand&&(<ul id="models" role="listbox" onMouseDown={(e)=>e.preventDefault()}>
           {models.filter((m)=>model||m.toLowerCase().includes(typed.toLowerCase())).map((m)=>(<li key={m} role="option" aria-selected={m===model}><button type="button" onClick={()=>{setQuery(m);setVariant('');setOpen(false)}}>{m}</button></li>))}
           <li className="hint">{models.some((m)=>model||m.toLowerCase().includes(typed.toLowerCase()))?'Not listed? Type your model.':'No matching model. Check the label on your machine.'}</li>
         </ul>)}

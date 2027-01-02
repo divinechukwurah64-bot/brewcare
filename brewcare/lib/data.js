@@ -262,3 +262,7 @@ ARTICLES.push(
     ['Fit it','Prepare and fit it as the manual and pack describe, then note the date.'],
     ['Keep descaling','A filter slows scale build-up but does not replace descaling.']]),
 );
+
+// Prices supplied by the client (GBP). Update here when they change.
+const PRICES={'delonghi-water-filter-dlsc002':[15.99],'ventori-descaler-tablets':[16.99,24],'ventori-espresso-cleaning-tablets':[16.99,24],'ventori-bean-to-cup-cleaning-tablets':[16.99,24],'ventori-aquaclean-compatible-filters':[16.99,2],'ventori-claroswiss-compatible-filters':[19.99,2]};
+PRODUCT_ITEMS.forEach((p)=>{const x=PRICES[p.slug];if(x){p.price=x[0];if(x[1])p.pack=x[1]}});

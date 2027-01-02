@@ -51,7 +51,7 @@ export function Shell({children}){
     <Header count={count} openCart={()=>setOpen(true)}/>
     <main>{children}</main>
     <footer>
-      <div><b>BrewCare</b><p>Keep your coffee tasting its best.</p></div>
+      <div><b>BrewCare</b><p>Keep your coffee tasting its best.</p><p>Website by Dallas Empire</p></div>
       <div><Link href="/about">About BrewCare</Link><Link href="/#faq">FAQ</Link><Link href="/contact">Contact</Link>{['shipping','returns','privacy','terms','affiliate','cookies','recommendations'].map((p)=>(<Link key={p} href={`/policies/${p}`}>{p[0].toUpperCase()+p.slice(1)}</Link>))}</div>
     </footer>
     <AnimatePresence>{open&&(<motion.aside initial={{x:'100%'}} animate={{x:0}} exit={{x:'100%'}} transition={{ease}}>
@@ -82,7 +82,7 @@ export function Hero({title,image,children}){
 
 export function ProductCard({p}){
   return(<article><Link href={`/shop/${p.slug}`}><Art src={p.image} kind={p.category} label={p.name}/></Link>
-    <small>{p.brand}, {p.sku}</small><h3>{p.name}</h3><p>{p.text}</p><p>{modelsFor(p.slug).length?`Verified for ${modelsFor(p.slug).join(', ')}`:'Check compatibility before buying'}</p><p><b>Check latest price</b></p><Link className="btn" href={`/shop/${p.slug}`}>View Product</Link></article>);
+    <small>{[p.brand,p.sku].filter(Boolean).join(", ")}</small><h3>{p.name}</h3><p>{p.text}</p><p>{modelsFor(p.slug).length?`Verified for ${modelsFor(p.slug).join(', ')}`:'Check compatibility before buying'}</p><p><b>{p.price!=null?`£${p.price.toFixed(2)}`:'Check latest price'}</b></p><Link className="btn" href={`/shop/${p.slug}`}>View Product</Link></article>);
 }
 
 export function Products(){
