@@ -271,3 +271,6 @@ PRODUCT_ITEMS.forEach((p)=>{const x=PRICES[p.slug];if(x){p.price=x[0];if(x[1])p.
 // Approved Ventori listings: tracked links, photos and supplier copy.
 PRODUCT_ITEMS.forEach((p)=>{const v=VENTORI[p.slug];if(v)Object.assign(p,v,{availability:'available',compat:'See the supplier details on the product page and check your exact model.',features:null,text:v.details.split('. ')[0].replace(/\.$/,'')+'.'})});
 export const AD_NOTE='Ad: we earn commission on qualifying purchases through these links.';
+
+// Only list products a customer can actually buy (ones with a tracked link).
+PRODUCT_ITEMS.splice(0,PRODUCT_ITEMS.length,...PRODUCT_ITEMS.filter((p)=>p.affiliateUrl));

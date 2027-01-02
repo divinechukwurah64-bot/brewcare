@@ -1,3 +1,10 @@
 .art{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;margin-bottom:1rem}
 .items{display:flex;flex-direction:column;gap:.4rem}
 .items .btn{align-self:flex-start}
+.buy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:3rem}
+.buy .art{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:20px;margin:0}
+.buy h1{font-size:clamp(1.8rem,3.5vw,3rem);line-height:1.15;letter-spacing:-.02em}
+.price{font-size:1.9rem;font-weight:600;margin-top:1rem}
+.about-product{max-width:820px;margin:3rem 0;white-space:pre-line}
+.about-product h3{margin:1.5rem 0 .5rem}
+@media (max-width:760px){.buy{grid-template-columns:1fr;gap:1.5rem}}
