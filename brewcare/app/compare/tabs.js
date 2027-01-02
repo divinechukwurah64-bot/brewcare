@@ -35,7 +35,7 @@ export default function Tabs(){
           {p.price!=null&&<><dt>Price</dt><dd>£{p.price.toFixed(2)}</dd></>}
           {p.price!=null&&p.pack>1&&<><dt>Price per unit</dt><dd>£{(p.price/p.pack).toFixed(2)}</dd></>}
         </dl>
-        <Link className="btn" href={`/shop/${p.slug}`}>View product</Link>
+        <Link className="btn" href={`/shop/${p.slug}`}>View product</Link>{p.affiliateUrl&&<><a className="btn fill" href={p.affiliateUrl} target="_blank" rel="sponsored nofollow noopener noreferrer">Buy at Ventori</a><small>Ad: we earn commission on this link.</small></>}
       </article>))}</div>
     </div>
   </section>);

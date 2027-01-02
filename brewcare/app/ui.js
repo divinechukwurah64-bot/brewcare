@@ -82,7 +82,7 @@ export function Hero({title,image,children}){
 
 export function ProductCard({p}){
   return(<article><Link href={`/shop/${p.slug}`}><Art src={p.image} kind={p.category} label={p.name}/></Link>
-    <small>{[p.brand,p.sku].filter(Boolean).join(", ")}</small><h3>{p.name}</h3><p>{p.text}</p><p>{modelsFor(p.slug).length?`Verified for ${modelsFor(p.slug).join(', ')}`:'Check compatibility before buying'}</p><p><b>{p.price!=null?`£${p.price.toFixed(2)}`:'Check latest price'}</b></p><Link className="btn" href={`/shop/${p.slug}`}>View Product</Link></article>);
+    <small>{[p.brand,p.sku].filter(Boolean).join(", ")}</small><h3>{p.name}</h3><p>{p.text}</p><p>{modelsFor(p.slug).length?`Verified for ${modelsFor(p.slug).join(', ')}`:'Check compatibility before buying'}</p><p><b>{p.price!=null?`£${p.price.toFixed(2)}`:'Check latest price'}</b></p><Link className="btn" href={`/shop/${p.slug}`}>View Product</Link>{p.affiliateUrl&&<><a className="btn fill" href={p.affiliateUrl} target="_blank" rel="sponsored nofollow noopener noreferrer">Buy at Ventori</a><small>Ad: we earn commission on this link.</small></>}</article>);
 }
 
 export function Products(){

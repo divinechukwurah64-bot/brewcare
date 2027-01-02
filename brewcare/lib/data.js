@@ -1,3 +1,4 @@
+import {VENTORI} from './ventori';
 const u=(id)=>`https://images.unsplash.com/photo-${id}?fm=jpg&q=75&w=1600&auto=format&fit=crop`;
 export const PHOTOS={machine:u('1607273177127-47ec33b5be3f'),pour:u('1777558578066-44266564ee65')};
 export const PRODUCTS=[{slug:'cleaning-tablets',name:'Cleaning Tablets',text:'Lifts coffee oils and residue from the brew path.'},{slug:'descaling',name:'Descaling Products',text:'Clears limescale left behind by hard water.'},{slug:'water-filters',name:'Water Filters',text:'Reduces scale-forming minerals before they get in.'},{slug:'maintenance',name:'Cleaning Accessories',text:'Brushes and cloths for routine upkeep.'}];
@@ -266,3 +267,7 @@ ARTICLES.push(
 // Prices supplied by the client (GBP). Update here when they change.
 const PRICES={'delonghi-water-filter-dlsc002':[15.99],'ventori-descaler-tablets':[16.99,24],'ventori-espresso-cleaning-tablets':[16.99,24],'ventori-bean-to-cup-cleaning-tablets':[16.99,24],'ventori-aquaclean-compatible-filters':[16.99,2],'ventori-claroswiss-compatible-filters':[19.99,2]};
 PRODUCT_ITEMS.forEach((p)=>{const x=PRICES[p.slug];if(x){p.price=x[0];if(x[1])p.pack=x[1]}});
+
+// Approved Ventori listings: tracked links, photos and supplier copy.
+PRODUCT_ITEMS.forEach((p)=>{const v=VENTORI[p.slug];if(v)Object.assign(p,v,{availability:'available',compat:'See the supplier details on the product page and check your exact model.',features:null,text:v.details.split('. ')[0].replace(/\.$/,'')+'.'})});
+export const AD_NOTE='Ad: we earn commission on qualifying purchases through these links.';
