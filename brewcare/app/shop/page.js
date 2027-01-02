@@ -13,5 +13,6 @@ export default function Shop(){
     {select('brand','All brands',same([...new Set(PRODUCT_ITEMS.map((p)=>p.brand))]))}
     {select('category','All product types',PRODUCTS.map((p)=>[p.slug,p.name]))}
     {select('machine','Any machine',same([...new Set(PRODUCT_ITEMS.flatMap((p)=>modelsFor(p.slug)))]))}
-  </div><div className="grid">{list.map((p)=><ProductCard key={p.slug} p={p}/>)}</div>{!list.length&&<p className="row">No products match yet. Try another filter.</p>}</section>);
+  </div><p className="row"><a className="btn fill" href="https://partners.ventoricoffee.com/brewcare" target="_blank" rel="sponsored nofollow noopener noreferrer">Coffee machine care: shop at Ventori Coffee</a></p><small>Ad · We earn commission on qualifying purchases.</small>
+  <div className="grid">{list.map((p)=><ProductCard key={p.slug} p={p}/>)}</div>{!list.length&&<p className="row">No products match yet. Try another filter.</p>}</section>);
 }
